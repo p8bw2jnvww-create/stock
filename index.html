@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿股股 2026/12 投資組合與個股儀表板</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --up: #dc2626;
+      --up-bright: #ef4444;
+      --up-bg: #fef2f2;
+      --up-border: #fecaca;
+      --down: #16a34a;
+      --down-bright: #22c55e;
+      --down-bg: #f0fdf4;
+      --down-border: #bbf7d0;
+      --flat: #64748b;
+      --accent: #2563eb;
+      --accent-bg: #eff6ff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .flat { color: var(--flat); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge.up { background: var(--up-bg); color: var(--up); border-color: var(--up-border); }
+    .badge.down { background: var(--down-bg); color: var(--down); border-color: var(--down-border); }
+    .badge.flat { background: #f1f5f9; color: var(--flat); border-color: var(--border); }
+    .badge.info { background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 52%, #16a34a 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .import-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--accent-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .controls::-webkit-scrollbar {
+      display: none;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      align-items: center;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .view-tab {
+      border: 0;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    select, input[type="search"], .btn {
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    select:focus, input[type="search"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Charts Grid (6 charts) */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1120px) {
+      .charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .chart-subtitle {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .chart-latest {
+      text-align: right;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 200px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Tooltip */
+    .chart-tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      min-width: 150px;
+      line-height: 1.5;
+    }
+
+    .chart-tooltip .tt-date {
+      font-weight: 700;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    /* Card & Table */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child,
+    th:nth-child(2), td:nth-child(2),
+    th:last-child, td:last-child {
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    th.sortable {
+      cursor: pointer;
+    }
+
+    th.sortable:hover {
+      color: var(--text);
+      background: #eef2f7;
+    }
+
+    tbody tr.clickable {
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    tbody tr.clickable:hover {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Stock Switcher Bar */
+    .stock-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .stock-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+      color: var(--text);
+    }
+
+    .stock-chip:hover {
+      border-color: #94a3b8;
+      background: #fff;
+    }
+
+    .stock-chip.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .stock-chip.active .up { color: #fca5a5; }
+    .stock-chip.active .down { color: #86efac; }
+
+    /* Two column lower grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* Fallback loader */
+    .loader-box {
+      max-width: 640px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .loader-box h2 { margin-top: 0; font-size: 18px; }
+    .loader-box p { color: var(--text-muted); font-size: 14px; }
+    .code-inline {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">股</div>
+        <div>
+          <h1 id="appTitle">阿股股投資組合儀表板</h1>
+          <div class="brand-sub">
+            <span id="metaSource">資料來源：載入中…</span>
+            <span id="metaRange"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab active" id="tabAll" data-view="all">全部總覽</button>
+          <button class="view-tab" id="tabStock" data-view="stock">個股儀表板</button>
+        </div>
+
+        <select id="monthSelect" title="選擇月份資料" aria-label="選擇月份資料" class="hidden"></select>
+        <select id="dateSelect" title="選擇快照日期" aria-label="選擇快照日期"></select>
+        <select id="stockSelect" title="選擇個股" aria-label="選擇個股"></select>
+
+        <label class="btn btn-primary" style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="匯入每月 Excel (.xlsx) 自動產生 stock_yyyymm.json">
+          匯入 Excel (.xlsx)
+          <input type="file" id="excelInput" accept=".xlsx" style="display:none;" />
+        </label>
+        <label class="btn" style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="匯入現有 stock_yyyymm.json">
+          匯入 JSON
+          <input type="file" id="fileInput" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button class="btn hidden" id="downloadJsonBtn" title="下載目前月份的 stock_yyyymm.json">下載 JSON</button>
+        <button class="btn" id="reloadBtn" title="重新掃描並載入目錄下的 stock_yyyymm.json">重新整理</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <div id="loadingBox" class="loader-box">
+      <h2>正在載入資料…</h2>
+      <p>自動搜尋 <span class="code-inline">stock_yyyymm.json</span> 並繪製儀表板中。</p>
+    </div>
+
+    <div id="fallbackBox" class="loader-box hidden">
+      <h2>請匯入 Excel (.xlsx) 或選擇 JSON 檔案</h2>
+      <p id="fallbackReason"></p>
+      <p>您可以直接匯入每月台股 <span class="code-inline">.xlsx</span> 檔案（將自動轉換為 <span class="code-inline">stock_yyyymm.json</span> 並立即顯示儀表板與下載），或選取已產生的 <span class="code-inline">stock_yyyymm.json</span>。若希望自動讀取目錄下的 JSON，可於資料夾執行 <span class="code-inline">python -m http.server 8000</span>。</p>
+      <div style="margin-top: 16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <label class="btn btn-primary" style="display:inline-block; cursor:pointer;">
+          匯入 Excel (.xlsx) 產生 stock_yyyymm.json
+          <input type="file" id="fallbackExcelInput" accept=".xlsx" style="display:none;" />
+        </label>
+        <label class="btn" style="display:inline-block; cursor:pointer;">
+          選擇 stock_yyyymm.json 載入
+          <input type="file" id="fallbackJsonInput" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <div id="dashboardContent" class="hidden">
+      <div id="importBanner" class="import-banner hidden">
+        <div id="importBannerText"></div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-primary" id="bannerDownloadBtn">下載 stock_yyyymm.json</button>
+          <button class="btn" id="bannerCloseBtn">關閉提示</button>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="legend-dot"><span class="dot" style="background: var(--up);"></span><span class="up">紅色：漲價 / 正收益 / 買超</span></span>
+          <span class="legend-dot"><span class="dot" style="background: var(--down);"></span><span class="down">綠色：跌價 / 虧損 / 賣超</span></span>
+          <span class="legend-dot"><span class="dot" style="background: var(--flat);"></span><span class="flat">灰色：平盤 / 無漲跌紀錄</span></span>
+        </div>
+        <div style="font-size:12px; color:var(--text-light);">將滑鼠移至線圖節點可查看每日詳細數值；點擊任一持股列可進入個股儀表板。</div>
+      </div>
+
+      <!-- ALL PORTFOLIO VIEW -->
+      <section id="viewAll">
+        <div class="kpi-grid" id="allKpiGrid"></div>
+
+        <div class="section-header">
+          <h2 class="section-title" id="allChartsTitle">全部投資組合趨勢線圖</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:12px; color:var(--text-muted);">「收盤」指標口徑：</span>
+            <select id="allCloseMode" style="padding:4px 8px; font-size:12px;">
+              <option value="mv">組合總市值（元）</option>
+              <option value="index">持股等權收盤指數（期初 = 100）</option>
+              <option value="avg">持股平均收盤價（元）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="charts-grid" id="allChartsGrid"></div>
+
+        <div class="section-header">
+          <h2 class="section-title">持股明細總覽（<span id="tableDateLabel"></span>）</h2>
+        </div>
+
+        <div class="card">
+          <div class="card-toolbar">
+            <div class="filter-pills" id="holdingFilters">
+              <button class="pill active" data-filter="all">全部 (20)</button>
+              <button class="pill" data-filter="profit">獲利中</button>
+              <button class="pill" data-filter="loss">虧損中</button>
+              <button class="pill" data-filter="note">有備註策略</button>
+            </div>
+            <input type="search" id="searchInput" placeholder="搜尋股號或名稱（例如 2301 / 穩懋）" style="min-width: 240px;" />
+          </div>
+          <div class="table-scroll">
+            <table id="holdingsTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="code">代號</th>
+                  <th class="sortable" data-sort="name">名稱</th>
+                  <th>9日收盤走勢</th>
+                  <th class="sortable" data-sort="shares">股數</th>
+                  <th class="sortable" data-sort="cost_per_share">每股成本</th>
+                  <th class="sortable" data-sort="total_cost">總成本</th>
+                  <th class="sortable" data-sort="close_price">收盤</th>
+                  <th class="sortable" data-sort="price_change">漲跌</th>
+                  <th class="sortable" data-sort="profit">收益</th>
+                  <th class="sortable" data-sort="return_pct">收益%</th>
+                  <th class="sortable" data-sort="foreign_net_lots">外資(張)</th>
+                  <th class="sortable" data-sort="trust_net_lots">投信(張)</th>
+                  <th>備註</th>
+                </tr>
+              </thead>
+              <tbody id="holdingsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-toolbar">
+              <strong>期間倉位調整紀錄（加碼／減碼）</strong>
+              <span class="badge info" id="adjCountBadge"></span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th>股票</th>
+                    <th style="text-align:center;">動作</th>
+                    <th>股數變化</th>
+                    <th>每股成本</th>
+                    <th>成本增減</th>
+                  </tr>
+                </thead>
+                <tbody id="adjTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-toolbar">
+              <strong>個股 9 日累計法人買賣超排行</strong>
+              <span class="badge flat">單位：張</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>代號</th>
+                    <th>名稱</th>
+                    <th>累計外資(張)</th>
+                    <th>累計投信(張)</th>
+                    <th>期間收盤%</th>
+                    <th>最新收益%</th>
+                  </tr>
+                </thead>
+                <tbody id="instTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INDIVIDUAL STOCK VIEW -->
+      <section id="viewStock" class="hidden">
+        <div class="stock-pills-bar" id="stockChipsBar"></div>
+
+        <div class="section-header" style="margin-top: 8px;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h2 class="section-title" id="stockHeroTitle" style="font-size:20px;"></h2>
+            <span id="stockNoteBadge"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="prevStockBtn">← 上一檔</button>
+            <button class="btn" id="nextStockBtn">下一檔 →</button>
+            <button class="btn" id="backToAllBtn">返回全部總覽</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="stockKpiGrid"></div>
+
+        <div class="section-header">
+          <h2 class="section-title">個股 6 項指標趨勢線圖</h2>
+          <span style="font-size:12px; color:var(--text-light);">收盤／收益／收益百分比／外資(張)／投信(張)／漲跌</span>
+        </div>
+
+        <div class="charts-grid" id="stockChartsGrid"></div>
+
+        <div class="card" id="stockAdjCard">
+          <div class="card-toolbar">
+            <strong>此個股期間倉位異動紀錄</strong>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>股票</th>
+                  <th style="text-align:center;">動作</th>
+                  <th>股數變化</th>
+                  <th>每股成本變化</th>
+                  <th>總成本變化</th>
+                </tr>
+              </thead>
+              <tbody id="stockAdjTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-toolbar">
+            <strong id="stockHistoryTitle">每日交易明細</strong>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>股數</th>
+                  <th>每股成本</th>
+                  <th>總成本</th>
+                  <th>收盤</th>
+                  <th>市值</th>
+                  <th>漲跌</th>
+                  <th>收益</th>
+                  <th>收益百分比</th>
+                  <th>外資(張)</th>
+                  <th>投信(張)</th>
+                  <th>備註</th>
+                </tr>
+              </thead>
+              <tbody id="stockHistoryTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="chartTooltip" class="chart-tooltip"></div>
+
+  <script>
+    const UP_COLOR = "#dc2626";
+    const DOWN_COLOR = "#16a34a";
+    const FLAT_COLOR = "#64748b";
+
+    const state = {
+      data: null,
+      currentFileName: null,
+      monthsRegistry: {}, // yyyymm -> { fileName, data, sourceLabel }
+      view: "all",
+      selectedDate: null,
+      selectedCode: null,
+      filter: "all",
+      search: "",
+      sortKey: "return_pct",
+      sortDir: "desc",
+      allCloseMode: "mv",
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function fmtNum(v, decimals = 0) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "-";
+      const d = Math.max(0, Math.min(20, decimals));
+      return Number(v).toLocaleString("zh-TW", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      });
+    }
+
+    function fmtAuto(v, maxDecimals = 2) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "-";
+      const safeMax = Math.max(0, Math.min(20, maxDecimals));
+      const isInt = Math.abs(v - Math.round(v)) < 1e-9;
+      const minFrac = isInt || safeMax === 0 ? 0 : 1;
+      const maxFrac = isInt ? 0 : safeMax;
+      return Number(v).toLocaleString("zh-TW", {
+        minimumFractionDigits: Math.min(minFrac, maxFrac),
+        maximumFractionDigits: maxFrac,
+      });
+    }
+
+    function fmtSigned(v, maxDecimals = 2, suffix = "") {
+      if (v === null || v === undefined || Number.isNaN(v)) return "-";
+      const sign = v > 0 ? "+" : "";
+      return `${sign}${fmtAuto(v, maxDecimals)}${suffix}`;
+    }
+
+    function clsBySign(v) {
+      if (v === null || v === undefined || v === 0) return "flat";
+      return v > 0 ? "up" : "down";
+    }
+
+    function formatChangeBadge(val, rawText) {
+      if (val === null || val === undefined) {
+        return `<span class="badge flat">${rawText || "-"}</span>`;
+      }
+      if (val > 0) return `<span class="badge up">▲${fmtNum(val, 2)}</span>`;
+      if (val < 0) return `<span class="badge down">▼${fmtNum(Math.abs(val), 2)}</span>`;
+      return `<span class="badge flat">--</span>`;
+    }
+
+    function shortDate(iso) {
+      return iso.slice(5).replace("-", "/");
+    }
+
+    // =========================================================================
+    // Pure-JS ZIP & XLSX Parser (Zero external dependencies)
+    // =========================================================================
+    function roundClean(val, digits = 3) {
+      const factor = 10 ** digits;
+      const v = Math.round(val * factor) / factor;
+      return Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v;
+    }
+
+    function cleanNum(valStr) {
+      return roundClean(Number(valStr), 6);
+    }
+
+    function parsePriceChange(text) {
+      if (text === null || text === undefined) return null;
+      const t = String(text).trim();
+      if (!t || t === "-") return null;
+      if (t === "--") return 0;
+      if (t.startsWith("▲")) return roundClean(Number(t.slice(1).replace(/,/g, "")), 2);
+      if (t.startsWith("▼")) return roundClean(-Number(t.slice(1).replace(/,/g, "")), 2);
+      const n = Number(t.replace(/,/g, ""));
+      return Number.isFinite(n) ? roundClean(n, 2) : null;
+    }
+
+    function normalizeSheetDate(sheetName) {
+      const m = String(sheetName).trim().match(/^(\d{4})[-/]?(\d{2})[-/]?(\d{2})$/);
+      return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+    }
+
+    async function unzipEntries(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+
+      // Find End of Central Directory (EOCD) signature 0x06054b50
+      const minOffset = Math.max(0, bytes.length - 65557);
+      let eocdOffset = -1;
+      for (let i = bytes.length - 22; i >= minOffset; i--) {
+        if (
+          bytes[i] === 0x50 &&
+          bytes[i + 1] === 0x4b &&
+          bytes[i + 2] === 0x05 &&
+          bytes[i + 3] === 0x06
+        ) {
+          eocdOffset = i;
+          break;
+        }
+      }
+      if (eocdOffset < 0) throw new Error("無效的 .xlsx 檔案（找不到 ZIP EOCD 標記）");
+
+      const totalEntries = view.getUint16(eocdOffset + 10, true);
+      const cdOffset = view.getUint32(eocdOffset + 16, true);
+      const decoder = new TextDecoder("utf-8");
+
+      const files = {};
+      let ptr = cdOffset;
+      for (let i = 0; i < totalEntries; i++) {
+        if (view.getUint32(ptr, true) !== 0x02014b50) {
+          throw new Error("ZIP Central Directory 格式錯誤");
+        }
+        const method = view.getUint16(ptr + 10, true);
+        const compSize = view.getUint32(ptr + 20, true);
+        const nameLen = view.getUint16(ptr + 28, true);
+        const extraLen = view.getUint16(ptr + 30, true);
+        const commentLen = view.getUint16(ptr + 32, true);
+        const localOffset = view.getUint32(ptr + 42, true);
+        const fileName = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+
+        if (!fileName.endsWith(".xml") && !fileName.endsWith(".rels")) continue;
+
+        if (view.getUint32(localOffset, true) !== 0x04034b50) {
+          throw new Error(`ZIP Local Header 錯誤：${fileName}`);
+        }
+        const lNameLen = view.getUint16(localOffset + 26, true);
+        const lExtraLen = view.getUint16(localOffset + 28, true);
+        const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+        const compressed = bytes.subarray(dataStart, dataStart + compSize);
+
+        let rawBytes;
+        if (method === 0) {
+          rawBytes = compressed;
+        } else if (method === 8) {
+          if (typeof DecompressionStream === "undefined") {
+            throw new Error("此瀏覽器不支援 DecompressionStream('deflate-raw')，請改用新版 Chrome/Edge/Firefox 或使用 convert_excel.py 轉換");
+          }
+          const ds = new DecompressionStream("deflate-raw");
+          const writer = ds.writable.getWriter();
+          writer.write(compressed);
+          writer.close();
+          const buf = await new Response(ds.readable).arrayBuffer();
+          rawBytes = new Uint8Array(buf);
+        } else {
+          throw new Error(`不支援的 ZIP 壓縮格式 (${method})`);
+        }
+        files[fileName] = decoder.decode(rawBytes);
+      }
+      return files;
+    }
+
+    function parseXml(xmlStr) {
+      return new DOMParser().parseFromString(xmlStr, "application/xml");
+    }
+
+    async function parseXlsxToStockData(arrayBuffer, fileName) {
+      const files = await unzipEntries(arrayBuffer);
+
+      // Shared strings
+      const sst = [];
+      if (files["xl/sharedStrings.xml"]) {
+        const sstDoc = parseXml(files["xl/sharedStrings.xml"]);
+        const sis = sstDoc.getElementsByTagName("si");
+        for (let i = 0; i < sis.length; i++) {
+          const ts = sis[i].getElementsByTagName("t");
+          let str = "";
+          for (let j = 0; j < ts.length; j++) str += ts[j].textContent || "";
+          sst.push(str);
+        }
+      }
+
+      // Workbook rels
+      const relsDoc = parseXml(files["xl/_rels/workbook.xml.rels"]);
+      const ridToTarget = {};
+      const relNodes = relsDoc.getElementsByTagName("Relationship");
+      for (let i = 0; i < relNodes.length; i++) {
+        const r = relNodes[i];
+        ridToTarget[r.getAttribute("Id")] = r.getAttribute("Target");
+      }
+
+      // Workbook sheets
+      const wbDoc = parseXml(files["xl/workbook.xml"]);
+      const sheetNodes = wbDoc.getElementsByTagName("sheet");
+
+      const dailySnapshots = [];
+      const stocksMap = {};
+
+      for (let s = 0; s < sheetNodes.length; s++) {
+        const sh = sheetNodes[s];
+        const sheetName = sh.getAttribute("name");
+        const isoDate = normalizeSheetDate(sheetName);
+        if (!isoDate) continue;
+
+        const rid = sh.getAttribute("r:id") || sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+        const target = ("xl/" + ridToTarget[rid].replace(/^\/+/, "")).replace("xl/xl/", "xl/");
+        if (!files[target]) continue;
+
+        const sDoc = parseXml(files[target]);
+        const rowNodes = sDoc.getElementsByTagName("row");
+
+        const headerMap = {};
+        const holdings = [];
+
+        for (let r = 0; r < rowNodes.length; r++) {
+          const rowEl = rowNodes[r];
+          const rIdx = Number(rowEl.getAttribute("r"));
+          const vals = {};
+          const cellNodes = rowEl.getElementsByTagName("c");
+
+          for (let c = 0; c < cellNodes.length; c++) {
+            const cell = cellNodes[c];
+            const ref = cell.getAttribute("r") || "";
+            const col = ref.replace(/[^A-Za-z]/g, "");
+            const t = cell.getAttribute("t") || "";
+            const vNode = cell.getElementsByTagName("v")[0];
+            const isNode = cell.getElementsByTagName("is")[0];
+
+            let val = null;
+            if (t === "s" && vNode) {
+              val = sst[Number(vNode.textContent)];
+            } else if (t === "inlineStr" && isNode) {
+              const ts = isNode.getElementsByTagName("t");
+              let str = "";
+              for (let k = 0; k < ts.length; k++) str += ts[k].textContent || "";
+              val = str;
+            } else if (vNode && vNode.textContent !== "") {
+              val = vNode.textContent;
+            }
+            if (val !== null) vals[col] = val;
+          }
+
+          if (Object.keys(vals).length === 0) continue;
+
+          if (rIdx === 1) {
+            for (const [col, title] of Object.entries(vals)) {
+              headerMap[String(title).trim()] = col;
+            }
+            continue;
+          }
+
+          const firstCell = vals.A || "";
+          if (firstCell.includes("總支出") || firstCell.includes("總收益") || firstCell.includes("投報率")) {
+            continue;
+          }
+
+          const colName = headerMap["名稱"] || "A";
+          const colCode = headerMap["股號"] || headerMap["代號"] || "B";
+          const colNote = headerMap["備註"] || "C";
+          const colShares = headerMap["成本股數"] || "D";
+          const colCostPer = headerMap["每股成本"] || "E";
+          const colTotalCost = headerMap["總成本價"] || "F";
+          const colClose = headerMap["收盤"] || "G";
+          const colProfit = headerMap["收益"] || "H";
+          const colRet = headerMap["收益百分比"] || "I";
+          const colForeign = headerMap["外資(張)"] || "J";
+          const colTrust = headerMap["投信(張)"] || "K";
+          const colChange = headerMap["漲跌"] || "L";
+
+          const code = String(vals[colCode] || "").trim();
+          const name = String(vals[colName] || "").trim();
+          if (!code || !name || vals[colClose] === undefined) continue;
+
+          const rawNote = vals[colNote];
+          const note = rawNote === undefined || rawNote === null || ["", "-"].includes(String(rawNote).trim())
+            ? null
+            : String(rawNote).trim();
+          const shares = cleanNum(vals[colShares]);
+          const costPerShare = cleanNum(vals[colCostPer]);
+          const totalCost = cleanNum(vals[colTotalCost]);
+          const closePrice = cleanNum(vals[colClose]);
+          const marketValue = roundClean(closePrice * shares, 2);
+          const profit = cleanNum(vals[colProfit]);
+          const returnRate = roundClean(Number(vals[colRet]), 6);
+          const returnPct = roundClean(returnRate * 100, 2);
+          const foreignNet = cleanNum(vals[colForeign]);
+          const trustNet = cleanNum(vals[colTrust]);
+          const changeText = vals[colChange] !== undefined ? String(vals[colChange]) : null;
+          const priceChange = parsePriceChange(changeText);
+
+          holdings.push({
+            rank: holdings.length + 1,
+            code,
+            name,
+            note,
+            shares,
+            cost_per_share: costPerShare,
+            total_cost: totalCost,
+            close_price: closePrice,
+            market_value: marketValue,
+            profit,
+            return_rate: returnRate,
+            return_pct: returnPct,
+            foreign_net_lots: foreignNet,
+            trust_net_lots: trustNet,
+            price_change: priceChange,
+            price_change_text: changeText,
+          });
+
+          if (!stocksMap[code]) {
+            stocksMap[code] = { code, name, history: [] };
+          }
+          stocksMap[code].history.push({
+            date: isoDate,
+            shares,
+            cost_per_share: costPerShare,
+            total_cost: totalCost,
+            close_price: closePrice,
+            market_value: marketValue,
+            profit,
+            return_pct: returnPct,
+            foreign_net_lots: foreignNet,
+            trust_net_lots: trustNet,
+            price_change: priceChange,
+            price_change_text: changeText,
+            note,
+          });
+        }
+
+        if (!holdings.length) continue;
+
+        const totalCost = roundClean(holdings.reduce((s, h) => s + h.total_cost, 0), 2);
+        const totalMv = roundClean(holdings.reduce((s, h) => s + h.market_value, 0), 2);
+        const totalProfit = roundClean(holdings.reduce((s, h) => s + h.profit, 0), 2);
+        const roiPct = roundClean(totalCost ? (totalProfit / totalCost) * 100 : 0, 2);
+
+        dailySnapshots.push({
+          date: isoDate,
+          sheet_name: sheetName,
+          summary: {
+            total_cost: totalCost,
+            total_market_value: totalMv,
+            total_profit: totalProfit,
+            roi_pct: roiPct,
+            profitable_count: holdings.filter((h) => h.profit > 0).length,
+            loss_count: holdings.filter((h) => h.profit < 0).length,
+            foreign_net_lots_sum: roundClean(holdings.reduce((s, h) => s + h.foreign_net_lots, 0), 3),
+            trust_net_lots_sum: roundClean(holdings.reduce((s, h) => s + h.trust_net_lots, 0), 3),
+          },
+          holdings,
+        });
+      }
+
+      if (!dailySnapshots.length) {
+        throw new Error(`在 ${fileName} 中找不到有效的日期工作表（需為 yyyymmdd 格式，例如 20261201）`);
+      }
+
+      dailySnapshots.sort((a, b) => a.date.localeCompare(b.date));
+      for (const info of Object.values(stocksMap)) {
+        info.history.sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      const yyyymm = dailySnapshots[0].date.slice(0, 7).replace("-", "");
+      const outFileName = `stock_${yyyymm}.json`;
+
+      const positionAdjustments = [];
+      for (const [code, info] of Object.entries(stocksMap)) {
+        const hist = info.history;
+        const adjs = [];
+        for (let i = 1; i < hist.length; i++) {
+          const prev = hist[i - 1];
+          const curr = hist[i];
+          if (
+            prev.shares !== curr.shares ||
+            prev.cost_per_share !== curr.cost_per_share ||
+            prev.total_cost !== curr.total_cost
+          ) {
+            const adj = {
+              date: curr.date,
+              code,
+              name: info.name,
+              action: curr.shares > prev.shares ? "increase" : "decrease",
+              shares_before: prev.shares,
+              shares_after: curr.shares,
+              shares_delta: curr.shares - prev.shares,
+              cost_per_share_before: prev.cost_per_share,
+              cost_per_share_after: curr.cost_per_share,
+              total_cost_before: prev.total_cost,
+              total_cost_after: curr.total_cost,
+              total_cost_delta: curr.total_cost - prev.total_cost,
+            };
+            adjs.push(adj);
+            positionAdjustments.push(adj);
+          }
+        }
+        info.position_adjustments = adjs;
+      }
+      positionAdjustments.sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code));
+
+      const latestSnapshot = dailySnapshots[dailySnapshots.length - 1];
+      const firstSnapshot = dailySnapshots[0];
+      const latestTotalCost = latestSnapshot.summary.total_cost;
+
+      for (const info of Object.values(stocksMap)) {
+        const hist = info.history;
+        const first = hist[0];
+        const last = hist[hist.length - 1];
+        const closes = hist.map((h) => h.close_price);
+        const returns = hist.map((h) => h.return_pct);
+        info.latest = {
+          date: last.date,
+          shares: last.shares,
+          cost_per_share: last.cost_per_share,
+          total_cost: last.total_cost,
+          cost_weight_pct: roundClean(latestTotalCost ? (last.total_cost / latestTotalCost) * 100 : 0, 2),
+          close_price: last.close_price,
+          market_value: last.market_value,
+          profit: last.profit,
+          return_pct: last.return_pct,
+          note: last.note,
+        };
+        info.period_stats = {
+          close_first: first.close_price,
+          close_last: last.close_price,
+          close_change: roundClean(last.close_price - first.close_price, 2),
+          close_change_pct: roundClean(first.close_price ? ((last.close_price - first.close_price) / first.close_price) * 100 : 0, 2),
+          close_min: Math.min(...closes),
+          close_max: Math.max(...closes),
+          return_pct_min: Math.min(...returns),
+          return_pct_max: Math.max(...returns),
+          cumulative_foreign_net_lots: roundClean(hist.reduce((s, h) => s + h.foreign_net_lots, 0), 3),
+          cumulative_trust_net_lots: roundClean(hist.reduce((s, h) => s + h.trust_net_lots, 0), 3),
+        };
+      }
+
+      const bestDay = dailySnapshots.reduce((a, b) => (b.summary.roi_pct > a.summary.roi_pct ? b : a));
+      const worstDay = dailySnapshots.reduce((a, b) => (b.summary.roi_pct < a.summary.roi_pct ? b : a));
+      const stocksSortedByLatest = Object.values(stocksMap).sort((a, b) => b.latest.return_pct - a.latest.return_pct);
+      const stocksSortedByProfit = Object.values(stocksMap).sort((a, b) => b.latest.profit - a.latest.profit);
+      const stocksSortedByCost = Object.values(stocksMap).sort((a, b) => b.latest.total_cost - a.latest.total_cost);
+
+      const sortedStocksObj = {};
+      Object.keys(stocksMap)
+        .sort()
+        .forEach((k) => {
+          sortedStocksObj[k] = stocksMap[k];
+        });
+
+      const output = {
+        metadata: {
+          source_file: fileName,
+          period: `${yyyymm.slice(0, 4)}-${yyyymm.slice(4, 6)}`,
+          yyyymm,
+          output_file: outFileName,
+          trading_dates: dailySnapshots.map((d) => d.date),
+          total_trading_days: dailySnapshots.length,
+          total_stocks: Object.keys(sortedStocksObj).length,
+          currency: "TWD",
+          notes: {
+            return_rate: "Decimal ratio (e.g. 0.1728 = 17.28%)",
+            return_pct: "Percentage value (e.g. 17.28 = 17.28%)",
+            foreign_net_lots: "外資買賣超（張）",
+            trust_net_lots: "投信買賣超（張）",
+            price_change: "Daily close price change; null on days where source has '-'",
+          },
+        },
+        portfolio_summary: {
+          latest_date: latestSnapshot.date,
+          latest: latestSnapshot.summary,
+          first_date: firstSnapshot.date,
+          first: firstSnapshot.summary,
+          period_change: {
+            total_cost_delta: roundClean(latestSnapshot.summary.total_cost - firstSnapshot.summary.total_cost, 2),
+            total_market_value_delta: roundClean(latestSnapshot.summary.total_market_value - firstSnapshot.summary.total_market_value, 2),
+            total_profit_delta: roundClean(latestSnapshot.summary.total_profit - firstSnapshot.summary.total_profit, 2),
+            roi_pct_delta: roundClean(latestSnapshot.summary.roi_pct - firstSnapshot.summary.roi_pct, 2),
+          },
+          best_day: {
+            date: bestDay.date,
+            total_profit: bestDay.summary.total_profit,
+            roi_pct: bestDay.summary.roi_pct,
+          },
+          worst_day: {
+            date: worstDay.date,
+            total_profit: worstDay.summary.total_profit,
+            roi_pct: worstDay.summary.roi_pct,
+          },
+          cumulative_institutional_flow: {
+            foreign_net_lots: roundClean(dailySnapshots.reduce((s, d) => s + d.summary.foreign_net_lots_sum, 0), 3),
+            trust_net_lots: roundClean(dailySnapshots.reduce((s, d) => s + d.summary.trust_net_lots_sum, 0), 3),
+          },
+          position_adjustments: positionAdjustments,
+          rankings_latest: {
+            profitable_stocks: stocksSortedByLatest
+              .filter((s) => s.latest.profit > 0)
+              .map((s) => ({ code: s.code, name: s.name, profit: s.latest.profit, return_pct: s.latest.return_pct })),
+            top_losses_by_amount: stocksSortedByProfit
+              .slice(-5)
+              .reverse()
+              .map((s) => ({ code: s.code, name: s.name, profit: s.latest.profit, return_pct: s.latest.return_pct })),
+            worst_return_pct: stocksSortedByLatest
+              .slice(-5)
+              .reverse()
+              .map((s) => ({ code: s.code, name: s.name, profit: s.latest.profit, return_pct: s.latest.return_pct })),
+            largest_cost_weights: stocksSortedByCost
+              .slice(0, 5)
+              .map((s) => ({ code: s.code, name: s.name, total_cost: s.latest.total_cost, cost_weight_pct: s.latest.cost_weight_pct })),
+          },
+        },
+        daily_snapshots: dailySnapshots,
+        stocks: sortedStocksObj,
+      };
+
+      return { data: output, outFileName, yyyymm };
+    }
+
+    function triggerJsonDownload(data, fileName) {
+      const jsonText = JSON.stringify(data, null, 2);
+      const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function saveJsonFileInteractive(data, fileName) {
+      const jsonText = JSON.stringify(data, null, 2);
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: fileName,
+            types: [{ description: "JSON File", accept: { "application/json": [".json"] } }],
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonText);
+          await writable.close();
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      triggerJsonDownload(data, fileName);
+    }
+
+    async function handleExcelFile(file) {
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        const { data, outFileName, yyyymm } = await parseXlsxToStockData(buf, file.name);
+        state.monthsRegistry[yyyymm] = {
+          fileName: outFileName,
+          data,
+          sourceLabel: `${file.name} → ${outFileName}`,
+        };
+        initDashboard(data, `${file.name} → ${outFileName}`, outFileName);
+        triggerJsonDownload(data, outFileName);
+
+        $("importBannerText").innerHTML = `已成功匯入 <strong>${file.name}</strong>，產生並下載 <strong>${outFileName}</strong>（共 ${data.metadata.total_trading_days} 個交易日、${data.metadata.total_stocks} 檔持股）。`;
+        $("bannerDownloadBtn").textContent = `另存 ${outFileName}`;
+        $("importBanner").classList.remove("hidden");
+      } catch (err) {
+        alert("匯入 Excel 失敗：" + err.message);
+      }
+    }
+
+    function handleJsonFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const json = JSON.parse(reader.result);
+          const yyyymm = json.metadata?.yyyymm || (json.metadata?.period ? json.metadata.period.replace("-", "") : null) || (json.metadata?.trading_dates?.[0]?.slice(0, 7).replace("-", "") || "unknown");
+          const outName = json.metadata?.output_file || (yyyymm !== "unknown" ? `stock_${yyyymm}.json` : file.name);
+          state.monthsRegistry[yyyymm] = { fileName: outName, data: json, sourceLabel: file.name };
+          $("importBanner").classList.add("hidden");
+          initDashboard(json, file.name, outName);
+        } catch (err) {
+          alert("JSON 解析失敗：" + err.message);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    // Discover and load stock_yyyymm.json
+    async function loadFromFetch() {
+      $("loadingBox").classList.remove("hidden");
+      $("fallbackBox").classList.add("hidden");
+      $("dashboardContent").classList.add("hidden");
+
+      const params = new URLSearchParams(window.location.search);
+      const explicitFile = params.get("file");
+      const explicitMonth = params.get("month");
+
+      const candidates = [];
+      if (explicitFile) candidates.push(explicitFile);
+      if (explicitMonth) candidates.push(`stock_${explicitMonth}.json`);
+
+      // Try directory listing first (works with python -m http.server & autoindex servers without 404 spam)
+      try {
+        const dirRes = await fetch("./", { cache: "no-store" });
+        if (dirRes.ok) {
+          const html = await dirRes.text();
+          const matches = [...html.matchAll(/stock_(\d{6})\.json/g)].map((m) => ({
+            yyyymm: m[1],
+            file: `stock_${m[1]}.json`,
+          }));
+          const unique = new Map();
+          matches.forEach((m) => unique.set(m.yyyymm, m.file));
+          const sortedMonths = [...unique.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+          for (const [, f] of sortedMonths) {
+            if (!candidates.includes(f)) candidates.push(f);
+          }
+          // Preload all discovered monthly JSON files into registry
+          for (const [ym, f] of sortedMonths) {
+            try {
+              const r = await fetch(`./${f}`, { cache: "no-store" });
+              if (r.ok) {
+                const j = await r.json();
+                state.monthsRegistry[ym] = { fileName: f, data: j, sourceLabel: f };
+              }
+            } catch (_) {}
+          }
+        }
+      } catch (_) {}
+
+      const now = new Date();
+      const nowYm = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}`;
+      for (const fallback of [`stock_${nowYm}.json`, "stock_202612.json", "stock.json"]) {
+        if (!candidates.includes(fallback)) candidates.push(fallback);
+      }
+
+      if (Object.keys(state.monthsRegistry).length > 0) {
+        const latestYm = Object.keys(state.monthsRegistry).sort().reverse()[0];
+        const chosenYm = explicitMonth && state.monthsRegistry[explicitMonth] ? explicitMonth : latestYm;
+        const entry = state.monthsRegistry[chosenYm];
+        initDashboard(entry.data, entry.sourceLabel, entry.fileName);
+        return;
+      }
+
+      let lastErr = null;
+      for (const file of candidates) {
+        try {
+          const res = await fetch(`./${file}`, { cache: "no-store" });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const ym = json.metadata?.yyyymm || (json.metadata?.trading_dates?.[0]?.slice(0, 7).replace("-", "") || "202612");
+          state.monthsRegistry[ym] = { fileName: file, data: json, sourceLabel: file };
+          initDashboard(json, file, file);
+          return;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      $("loadingBox").classList.add("hidden");
+      $("fallbackBox").classList.remove("hidden");
+      $("fallbackReason").textContent = lastErr ? `錯誤訊息：${lastErr.message}` : "目前目錄尚未找到 stock_yyyymm.json，請直接匯入 Excel (.xlsx) 產生。";
+    }
+
+    $("excelInput").addEventListener("change", (e) => {
+      handleExcelFile(e.target.files?.[0]);
+      e.target.value = "";
+    });
+    $("fallbackExcelInput").addEventListener("change", (e) => {
+      handleExcelFile(e.target.files?.[0]);
+      e.target.value = "";
+    });
+    $("fileInput").addEventListener("change", (e) => {
+      handleJsonFile(e.target.files?.[0]);
+      e.target.value = "";
+    });
+    $("fallbackJsonInput").addEventListener("change", (e) => {
+      handleJsonFile(e.target.files?.[0]);
+      e.target.value = "";
+    });
+
+    function initDashboard(data, sourceName, outputFileName = null) {
+      state.data = data;
+      const dates = data.metadata.trading_dates;
+      state.selectedDate = dates[dates.length - 1];
+
+      const yyyymm = data.metadata.yyyymm || dates[0].slice(0, 7).replace("-", "");
+      state.currentFileName = outputFileName || data.metadata.output_file || `stock_${yyyymm}.json`;
+
+      const stockCodes = Object.keys(data.stocks);
+      if (!state.selectedCode || !data.stocks[state.selectedCode]) {
+        state.selectedCode = stockCodes[0];
+      }
+
+      const periodLabel = data.metadata.period ? data.metadata.period.replace("-", "/") : `${yyyymm.slice(0, 4)}/${yyyymm.slice(4, 6)}`;
+      $("appTitle").textContent = `阿股股 ${periodLabel} 投資組合儀表板`;
+      $("metaSource").textContent = `資料來源：${sourceName}`;
+      $("metaRange").textContent = `• ${dates[0]} ～ ${dates[dates.length - 1]}（共 ${dates.length} 個交易日、${stockCodes.length} 檔）`;
+
+      // Update download button
+      $("downloadJsonBtn").textContent = `下載 ${state.currentFileName}`;
+      $("downloadJsonBtn").classList.remove("hidden");
+
+      // Populate month selector if >= 1 month registered
+      const months = Object.keys(state.monthsRegistry).sort().reverse();
+      if (months.length > 0) {
+        $("monthSelect").innerHTML = months
+          .map((ym) => {
+            const label = `${ym.slice(0, 4)}-${ym.slice(4, 6)} (${state.monthsRegistry[ym].fileName})`;
+            return `<option value="${ym}" ${ym === yyyymm ? "selected" : ""}>${label}</option>`;
+          })
+          .join("");
+        $("monthSelect").classList.toggle("hidden", months.length <= 1);
+      }
+
+      // Populate date selector
+      $("dateSelect").innerHTML = dates
+        .map((d) => `<option value="${d}" ${d === state.selectedDate ? "selected" : ""}>${d}</option>`)
+        .reverse()
+        .join("");
+
+      // Populate stock selector (sorted by code)
+      $("stockSelect").innerHTML = stockCodes
+        .map((c) => {
+          const s = data.stocks[c];
+          return `<option value="${c}" ${c === state.selectedCode ? "selected" : ""}>${c} ${s.name}</option>`;
+        })
+        .join("");
+
+      $("loadingBox").classList.add("hidden");
+      $("fallbackBox").classList.add("hidden");
+      $("dashboardContent").classList.remove("hidden");
+
+      render();
+    }
+
+    // Switch view
+    function setView(view, code = null) {
+      state.view = view;
+      if (code && state.data?.stocks[code]) {
+        state.selectedCode = code;
+        $("stockSelect").value = code;
+      }
+      $("tabAll").classList.toggle("active", view === "all");
+      $("tabStock").classList.toggle("active", view === "stock");
+      $("viewAll").classList.toggle("hidden", view !== "all");
+      $("viewStock").classList.toggle("hidden", view !== "stock");
+      $("dateSelect").classList.toggle("hidden", view !== "all");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // SVG Line Chart Builder with Red (Up / Positive) and Green (Down / Negative)
+    function renderLineChartCard(container, config) {
+      const {
+        title,
+        subtitle,
+        latestDisplay,
+        latestClass,
+        dates,
+        values,
+        colorMode, // 'delta' (vs prev day) | 'zero' (positive red, negative green) | 'explicit_delta' (for price_change)
+        refLine, // optional { value, label }
+        valueFormatter,
+        yAxisFormatter,
+        subSeriesInfo, // optional extra lines in tooltip
+      } = config;
+
+      const card = document.createElement("div");
+      card.className = "chart-card";
+      card.innerHTML = `
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">${title}</div>
+            <div class="chart-subtitle">${subtitle}</div>
+          </div>
+          <div class="chart-latest num ${latestClass}">${latestDisplay}</div>
+        </div>
+        <div class="chart-wrap"></div>
+      `;
+      container.appendChild(card);
+
+      const wrap = card.querySelector(".chart-wrap");
+      const W = 420;
+      const H = 195;
+      const pad = { top: 14, right: 16, bottom: 26, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const validVals = values.filter((v) => v !== null && v !== undefined && !Number.isNaN(v));
+      if (refLine && refLine.value !== null && refLine.value !== undefined) {
+        validVals.push(refLine.value);
+      }
+      if (colorMode === "zero" || colorMode === "explicit_delta") {
+        validVals.push(0);
+      }
+
+      let minV = validVals.length ? Math.min(...validVals) : 0;
+      let maxV = validVals.length ? Math.max(...validVals) : 1;
+      if (Math.abs(maxV - minV) < 1e-9) {
+        const delta = Math.abs(maxV) * 0.1 || 1;
+        minV -= delta;
+        maxV += delta;
+      } else {
+        const margin = (maxV - minV) * 0.12;
+        minV -= margin;
+        maxV += margin;
+      }
+
+      const xAt = (i) => pad.left + (dates.length <= 1 ? plotW / 2 : (i / (dates.length - 1)) * plotW);
+      const yAt = (v) => pad.top + ((maxV - v) / (maxV - minV)) * plotH;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("class", "chart-svg");
+
+      // Grid lines (4 ticks)
+      const ticks = 4;
+      for (let t = 0; t <= ticks; t++) {
+        const val = minV + ((maxV - minV) * t) / ticks;
+        const y = yAt(val);
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", pad.left);
+        line.setAttribute("x2", W - pad.right);
+        line.setAttribute("y1", y);
+        line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#e2e8f0");
+        line.setAttribute("stroke-width", "1");
+        svg.appendChild(line);
+
+        const label = document.createElementNS(svgNS, "text");
+        label.setAttribute("x", pad.left - 6);
+        label.setAttribute("y", y + 3.5);
+        label.setAttribute("text-anchor", "end");
+        label.setAttribute("font-size", "10");
+        label.setAttribute("fill", "#64748b");
+        label.textContent = yAxisFormatter(val);
+        svg.appendChild(label);
+      }
+
+      // Zero baseline if within range
+      if (minV < 0 && maxV > 0) {
+        const y0 = yAt(0);
+        const zeroLine = document.createElementNS(svgNS, "line");
+        zeroLine.setAttribute("x1", pad.left);
+        zeroLine.setAttribute("x2", W - pad.right);
+        zeroLine.setAttribute("y1", y0);
+        zeroLine.setAttribute("y2", y0);
+        zeroLine.setAttribute("stroke", "#94a3b8");
+        zeroLine.setAttribute("stroke-width", "1.2");
+        zeroLine.setAttribute("stroke-dasharray", "4 3");
+        svg.appendChild(zeroLine);
+      }
+
+      // Optional reference line (e.g., cost_per_share)
+      if (refLine && refLine.value !== null && refLine.value !== undefined) {
+        const yr = yAt(refLine.value);
+        const rLine = document.createElementNS(svgNS, "line");
+        rLine.setAttribute("x1", pad.left);
+        rLine.setAttribute("x2", W - pad.right);
+        rLine.setAttribute("y1", yr);
+        rLine.setAttribute("y2", yr);
+        rLine.setAttribute("stroke", "#2563eb");
+        rLine.setAttribute("stroke-width", "1.2");
+        rLine.setAttribute("stroke-dasharray", "5 4");
+        svg.appendChild(rLine);
+
+        const rText = document.createElementNS(svgNS, "text");
+        rText.setAttribute("x", W - pad.right);
+        rText.setAttribute("y", yr - 4);
+        rText.setAttribute("text-anchor", "end");
+        rText.setAttribute("font-size", "10");
+        rText.setAttribute("font-weight", "600");
+        rText.setAttribute("fill", "#2563eb");
+        rText.textContent = refLine.label;
+        svg.appendChild(rText);
+      }
+
+      // X-axis date labels
+      dates.forEach((d, i) => {
+        const showLabel = i === 0 || i === dates.length - 1 || i % 2 === 0;
+        if (!showLabel) return;
+        const txt = document.createElementNS(svgNS, "text");
+        txt.setAttribute("x", xAt(i));
+        txt.setAttribute("y", H - 6);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("font-size", "10");
+        txt.setAttribute("fill", "#64748b");
+        txt.textContent = shortDate(d);
+        svg.appendChild(txt);
+      });
+
+      // Draw line segments
+      const addSeg = (x1, y1, x2, y2, color) => {
+        const seg = document.createElementNS(svgNS, "line");
+        seg.setAttribute("x1", x1);
+        seg.setAttribute("y1", y1);
+        seg.setAttribute("x2", x2);
+        seg.setAttribute("y2", y2);
+        seg.setAttribute("stroke", color);
+        seg.setAttribute("stroke-width", "2.4");
+        seg.setAttribute("stroke-linecap", "round");
+        svg.appendChild(seg);
+      };
+
+      for (let i = 1; i < values.length; i++) {
+        const v1 = values[i - 1];
+        const v2 = values[i];
+        if (v1 === null || v1 === undefined || v2 === null || v2 === undefined) continue;
+
+        const x1 = xAt(i - 1);
+        const y1 = yAt(v1);
+        const x2 = xAt(i);
+        const y2 = yAt(v2);
+
+        if (colorMode === "delta") {
+          const c = v2 > v1 ? UP_COLOR : v2 < v1 ? DOWN_COLOR : FLAT_COLOR;
+          addSeg(x1, y1, x2, y2, c);
+        } else {
+          // Split across y = 0 so above 0 is red and below 0 is green
+          if ((v1 > 0 && v2 < 0) || (v1 < 0 && v2 > 0)) {
+            const t = Math.abs(v1) / (Math.abs(v1) + Math.abs(v2));
+            const xm = x1 + (x2 - x1) * t;
+            const ym = yAt(0);
+            addSeg(x1, y1, xm, ym, v1 > 0 ? UP_COLOR : DOWN_COLOR);
+            addSeg(xm, ym, x2, y2, v2 > 0 ? UP_COLOR : DOWN_COLOR);
+          } else {
+            const bothZero = v1 === 0 && v2 === 0;
+            const c = bothZero ? FLAT_COLOR : (v1 + v2 >= 0 ? UP_COLOR : DOWN_COLOR);
+            addSeg(x1, y1, x2, y2, c);
+          }
+        }
+      }
+
+      // Hover guide line
+      const guide = document.createElementNS(svgNS, "line");
+      guide.setAttribute("y1", pad.top);
+      guide.setAttribute("y2", H - pad.bottom);
+      guide.setAttribute("stroke", "#94a3b8");
+      guide.setAttribute("stroke-width", "1");
+      guide.setAttribute("stroke-dasharray", "3 3");
+      guide.style.display = "none";
+      svg.appendChild(guide);
+
+      // Data points + invisible hover columns
+      const dots = [];
+      const colW = dates.length > 1 ? plotW / (dates.length - 1) : plotW;
+
+      values.forEach((v, i) => {
+        if (v === null || v === undefined) return;
+        const cx = xAt(i);
+        const cy = yAt(v);
+
+        let ptColor = FLAT_COLOR;
+        if (colorMode === "delta") {
+          if (i > 0 && values[i - 1] !== null && values[i - 1] !== undefined) {
+            ptColor = v > values[i - 1] ? UP_COLOR : v < values[i - 1] ? DOWN_COLOR : FLAT_COLOR;
+          } else if (refLine && refLine.value !== undefined) {
+            ptColor = v > refLine.value ? UP_COLOR : v < refLine.value ? DOWN_COLOR : FLAT_COLOR;
+          }
+        } else {
+          ptColor = v > 0 ? UP_COLOR : v < 0 ? DOWN_COLOR : FLAT_COLOR;
+        }
+
+        const circle = document.createElementNS(svgNS, "circle");
+        circle.setAttribute("cx", cx);
+        circle.setAttribute("cy", cy);
+        circle.setAttribute("r", "3.6");
+        circle.setAttribute("fill", "#ffffff");
+        circle.setAttribute("stroke", ptColor);
+        circle.setAttribute("stroke-width", "2.2");
+        svg.appendChild(circle);
+        dots.push({ i, circle, ptColor });
+      });
+
+      // Interactive overlay rects
+      dates.forEach((d, i) => {
+        const hit = document.createElementNS(svgNS, "rect");
+        const xStart = i === 0 ? pad.left - colW / 2 : xAt(i) - colW / 2;
+        hit.setAttribute("x", Math.max(0, xStart));
+        hit.setAttribute("y", 0);
+        hit.setAttribute("width", colW);
+        hit.setAttribute("height", H);
+        hit.setAttribute("fill", "transparent");
+        hit.style.cursor = "crosshair";
+
+        const showTip = (ev) => {
+          const val = values[i];
+          guide.setAttribute("x1", xAt(i));
+          guide.setAttribute("x2", xAt(i));
+          guide.style.display = "block";
+          dots.forEach((dt) => dt.circle.setAttribute("r", dt.i === i ? "5.5" : "3.6"));
+
+          const tip = $("chartTooltip");
+          const prevVal = i > 0 ? values[i - 1] : null;
+          let deltaHtml = "";
+          if (val !== null && prevVal !== null && colorMode !== "explicit_delta") {
+            const diff = val - prevVal;
+            const dCls = diff > 0 ? "#f87171" : diff < 0 ? "#4ade80" : "#cbd5e1";
+            deltaHtml = `<div style="color:${dCls}; font-size:11px;">較前日：${fmtSigned(diff, 2)}</div>`;
+          }
+          const extra = subSeriesInfo ? subSeriesInfo(i) : "";
+          tip.innerHTML = `
+            <div class="tt-date">${d}</div>
+            <div><strong>${title}：</strong><span class="num">${val === null ? "無紀錄 (-)" : valueFormatter(val, i)}</span></div>
+            ${deltaHtml}
+            ${extra}
+          `;
+          tip.style.display = "block";
+
+          const tipRect = tip.getBoundingClientRect();
+          let left = ev.clientX + 14;
+          let top = ev.clientY - tipRect.height / 2;
+          if (left + tipRect.width > window.innerWidth - 10) {
+            left = ev.clientX - tipRect.width - 14;
+          }
+          if (top < 10) top = 10;
+          if (top + tipRect.height > window.innerHeight - 10) {
+            top = window.innerHeight - tipRect.height - 10;
+          }
+          tip.style.left = `${left}px`;
+          tip.style.top = `${top}px`;
+        };
+
+        hit.addEventListener("mouseenter", showTip);
+        hit.addEventListener("mousemove", showTip);
+        hit.addEventListener("mouseleave", () => {
+          guide.style.display = "none";
+          dots.forEach((dt) => dt.circle.setAttribute("r", "3.6"));
+          $("chartTooltip").style.display = "none";
+        });
+
+        svg.appendChild(hit);
+      });
+
+      wrap.appendChild(svg);
+    }
+
+    // Mini sparkline SVG for table rows
+    function makeSparkline(values) {
+      const w = 96;
+      const h = 26;
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const span = max - min || 1;
+      const px = (i) => 4 + (i / (values.length - 1)) * (w - 8);
+      const py = (v) => h - 4 - ((v - min) / span) * (h - 8);
+
+      let segs = "";
+      for (let i = 1; i < values.length; i++) {
+        const c = values[i] > values[i - 1] ? UP_COLOR : values[i] < values[i - 1] ? DOWN_COLOR : FLAT_COLOR;
+        segs += `<line x1="${px(i - 1).toFixed(1)}" y1="${py(values[i - 1]).toFixed(1)}" x2="${px(i).toFixed(1)}" y2="${py(values[i]).toFixed(1)}" stroke="${c}" stroke-width="1.8" stroke-linecap="round" />`;
+      }
+      const last = values[values.length - 1];
+      const prev = values[values.length - 2];
+      const endColor = last > prev ? UP_COLOR : last < prev ? DOWN_COLOR : FLAT_COLOR;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;">${segs}<circle cx="${px(values.length - 1).toFixed(1)}" cy="${py(last).toFixed(1)}" r="2.4" fill="${endColor}" /></svg>`;
+    }
+
+    function render() {
+      if (!state.data) return;
+      if (state.view === "all") {
+        renderAllView();
+      } else {
+        renderStockView();
+      }
+    }
+
+    function renderAllView() {
+      const { daily_snapshots, portfolio_summary, stocks, metadata } = state.data;
+      const snap = daily_snapshots.find((d) => d.date === state.selectedDate) || daily_snapshots[daily_snapshots.length - 1];
+      const snapIdx = daily_snapshots.indexOf(snap);
+      const prevSnap = snapIdx > 0 ? daily_snapshots[snapIdx - 1] : null;
+      const s = snap.summary;
+
+      const mvDelta = prevSnap ? s.total_market_value - prevSnap.summary.total_market_value : null;
+      const profitDelta = prevSnap ? s.total_profit - prevSnap.summary.total_profit : null;
+
+      // KPI Grid
+      $("allKpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label"><span>總成本支出</span><span class="badge flat">${snap.date}</span></div>
+          <div class="kpi-value num">${fmtAuto(s.total_cost)} 元</div>
+          <div class="kpi-sub">較期初 ${fmtSigned(s.total_cost - portfolio_summary.first.total_cost)} 元</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>總市值（收盤估值）</span></div>
+          <div class="kpi-value num ${mvDelta !== null ? clsBySign(mvDelta) : ''}">${fmtAuto(s.total_market_value, 1)} 元</div>
+          <div class="kpi-sub">${mvDelta !== null ? `較前日 <span class="${clsBySign(mvDelta)}">${fmtSigned(mvDelta, 1)} 元</span>` : "期初基準日"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>總收益</span></div>
+          <div class="kpi-value num ${clsBySign(s.total_profit)}">${fmtSigned(s.total_profit, 1)} 元</div>
+          <div class="kpi-sub">${profitDelta !== null ? `較前日 <span class="${clsBySign(profitDelta)}">${fmtSigned(profitDelta, 1)} 元</span>` : `期初 ${fmtSigned(portfolio_summary.first.total_profit, 1)} 元`}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>整體投報率 %</span></div>
+          <div class="kpi-value num ${clsBySign(s.roi_pct)}">${fmtSigned(s.roi_pct, 2, "%")}</div>
+          <div class="kpi-sub">最佳 ${shortDate(portfolio_summary.best_day.date)} (${portfolio_summary.best_day.roi_pct}%) ／ 最低 ${shortDate(portfolio_summary.worst_day.date)} (${portfolio_summary.worst_day.roi_pct}%)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>持股損益分布</span></div>
+          <div class="kpi-value num"><span class="up">${s.profitable_count} 賺</span> <span style="color:var(--border-strong)">/</span> <span class="down">${s.loss_count} 賠</span></div>
+          <div class="kpi-sub">共 ${snap.holdings.length} 檔持股</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>當日三大法人合計</span></div>
+          <div class="kpi-value num" style="font-size:17px;">
+            外資 <span class="${clsBySign(s.foreign_net_lots_sum)}">${fmtSigned(s.foreign_net_lots_sum, 1)}</span><br/>
+            投信 <span class="${clsBySign(s.trust_net_lots_sum)}">${fmtSigned(s.trust_net_lots_sum, 1)}</span>
+          </div>
+          <div class="kpi-sub">9日累計：外資 <span class="${clsBySign(portfolio_summary.cumulative_institutional_flow.foreign_net_lots)}">${fmtSigned(portfolio_summary.cumulative_institutional_flow.foreign_net_lots, 0)}</span> / 投信 <span class="${clsBySign(portfolio_summary.cumulative_institutional_flow.trust_net_lots)}">${fmtSigned(portfolio_summary.cumulative_institutional_flow.trust_net_lots, 0)}</span> 張</div>
+        </div>
+      `;
+
+      // Portfolio 6 Charts
+      const dates = metadata.trading_dates;
+      $("allChartsTitle").textContent = `全部投資組合趨勢線圖（${dates.length} 個交易日）`;
+      const chartsGrid = $("allChartsGrid");
+      chartsGrid.innerHTML = "";
+
+      // 1. Close / Market Value
+      let closeSeries = [];
+      let closeTitle = "收盤（組合總市值）";
+      let closeSub = "每日收盤總市值走勢（漲紅跌綠）";
+      let closeFmt = (v) => `${fmtAuto(v, 1)} 元`;
+      let closeYFmt = (v) => `${(v / 10000).toFixed(0)}萬`;
+
+      if (state.allCloseMode === "mv") {
+        closeSeries = daily_snapshots.map((d) => d.summary.total_market_value);
+      } else if (state.allCloseMode === "index") {
+        closeTitle = "收盤（等權收盤指數）";
+        closeSub = `以 ${shortDate(dates[0])} 為 100 之 ${snap.holdings.length} 檔等權平均報酬指數`;
+        closeFmt = (v) => `${v.toFixed(2)} 點`;
+        closeYFmt = (v) => v.toFixed(1);
+        const firstPrices = daily_snapshots[0].holdings.reduce((acc, h) => {
+          acc[h.code] = h.close_price;
+          return acc;
+        }, {});
+        closeSeries = daily_snapshots.map((d) => {
+          const avgRatio = d.holdings.reduce((sum, h) => sum + h.close_price / firstPrices[h.code], 0) / d.holdings.length;
+          return Number((avgRatio * 100).toFixed(2));
+        });
+      } else {
+        closeTitle = `收盤（${snap.holdings.length} 檔平均收盤價）`;
+        closeSub = `${snap.holdings.length} 檔個股每日收盤價算術平均`;
+        closeFmt = (v) => `${v.toFixed(2)} 元`;
+        closeYFmt = (v) => v.toFixed(0);
+        closeSeries = daily_snapshots.map((d) => {
+          const avg = d.holdings.reduce((sum, h) => sum + h.close_price, 0) / d.holdings.length;
+          return Number(avg.toFixed(2));
+        });
+      }
+
+      const lastCloseVal = closeSeries[closeSeries.length - 1];
+      const prevCloseVal = closeSeries[closeSeries.length - 2];
+      renderLineChartCard(chartsGrid, {
+        title: closeTitle,
+        subtitle: closeSub,
+        latestDisplay: closeFmt(lastCloseVal),
+        latestClass: clsBySign(lastCloseVal - prevCloseVal),
+        dates,
+        values: closeSeries,
+        colorMode: "delta",
+        valueFormatter: closeFmt,
+        yAxisFormatter: closeYFmt,
+      });
+
+      // 2. Profit
+      const profitSeries = daily_snapshots.map((d) => d.summary.total_profit);
+      const lastProfit = profitSeries[profitSeries.length - 1];
+      renderLineChartCard(chartsGrid, {
+        title: "收益（組合總損益）",
+        subtitle: "正收益紅色／負虧損綠色",
+        latestDisplay: `${fmtSigned(lastProfit, 1)} 元`,
+        latestClass: clsBySign(lastProfit),
+        dates,
+        values: profitSeries,
+        colorMode: "zero",
+        valueFormatter: (v) => `${fmtSigned(v, 1)} 元`,
+        yAxisFormatter: (v) => `${(v / 10000).toFixed(0)}萬`,
+      });
+
+      // 3. ROI %
+      const roiSeries = daily_snapshots.map((d) => d.summary.roi_pct);
+      const lastRoi = roiSeries[roiSeries.length - 1];
+      renderLineChartCard(chartsGrid, {
+        title: "收益百分比（總投報率 %）",
+        subtitle: "總收益 ÷ 總成本 × 100%",
+        latestDisplay: fmtSigned(lastRoi, 2, "%"),
+        latestClass: clsBySign(lastRoi),
+        dates,
+        values: roiSeries,
+        colorMode: "zero",
+        valueFormatter: (v) => fmtSigned(v, 2, "%"),
+        yAxisFormatter: (v) => `${v.toFixed(0)}%`,
+      });
+
+      // 4. Foreign net lots
+      const foreignSeries = daily_snapshots.map((d) => d.summary.foreign_net_lots_sum);
+      const lastForeign = foreignSeries[foreignSeries.length - 1];
+      renderLineChartCard(chartsGrid, {
+        title: "外資(張)（20 檔合計）",
+        subtitle: "每日外資淨買賣超加總（買超紅／賣超綠）",
+        latestDisplay: `${fmtSigned(lastForeign, 1)} 張`,
+        latestClass: clsBySign(lastForeign),
+        dates,
+        values: foreignSeries,
+        colorMode: "zero",
+        valueFormatter: (v) => `${fmtSigned(v, 2)} 張`,
+        yAxisFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
+      });
+
+      // 5. Trust net lots
+      const trustSeries = daily_snapshots.map((d) => d.summary.trust_net_lots_sum);
+      const lastTrust = trustSeries[trustSeries.length - 1];
+      renderLineChartCard(chartsGrid, {
+        title: "投信(張)（20 檔合計）",
+        subtitle: "每日投信淨買賣超加總（買超紅／賣超綠）",
+        latestDisplay: `${fmtSigned(lastTrust, 1)} 張`,
+        latestClass: clsBySign(lastTrust),
+        dates,
+        values: trustSeries,
+        colorMode: "zero",
+        valueFormatter: (v) => `${fmtSigned(v, 2)} 張`,
+        yAxisFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
+      });
+
+      // 6. Portfolio Daily Change (sum of price_change * shares, or market value daily delta from 12/04 where source records 漲跌)
+      const changeSeries = daily_snapshots.map((d) => {
+        const hasAny = d.holdings.some((h) => h.price_change !== null);
+        if (!hasAny) return null;
+        return Number(d.holdings.reduce((sum, h) => sum + (h.price_change || 0) * h.shares, 0).toFixed(1));
+      });
+      const lastChg = changeSeries[changeSeries.length - 1];
+      renderLineChartCard(chartsGrid, {
+        title: "漲跌（當日持股市值漲跌合計）",
+        subtitle: "依原始漲跌欄 × 股數計算（12/01～12/03 原始為 -）",
+        latestDisplay: lastChg === null ? "-" : `${fmtSigned(lastChg, 1)} 元`,
+        latestClass: clsBySign(lastChg),
+        dates,
+        values: changeSeries,
+        colorMode: "explicit_delta",
+        valueFormatter: (v) => `${fmtSigned(v, 1)} 元`,
+        yAxisFormatter: (v) => `${(v / 10000).toFixed(0)}萬`,
+        subSeriesInfo: (idx) => {
+          const hList = daily_snapshots[idx].holdings;
+          const upC = hList.filter((h) => (h.price_change || 0) > 0).length;
+          const dnC = hList.filter((h) => (h.price_change || 0) < 0).length;
+          const flC = hList.filter((h) => h.price_change === 0).length;
+          if (upC + dnC + flC === 0) return `<div style="color:#94a3b8;font-size:11px;">當日無漲跌明細</div>`;
+          return `<div style="font-size:11px;"><span style="color:#f87171;">▲${upC}檔</span> / <span style="color:#4ade80;">▼${dnC}檔</span> / 平${flC}檔</div>`;
+        },
+      });
+
+      // Holdings Table
+      $("tableDateLabel").textContent = snap.date;
+      const q = state.search.trim().toLowerCase();
+      let rows = snap.holdings.filter((h) => {
+        if (state.filter === "profit" && h.profit <= 0) return false;
+        if (state.filter === "loss" && h.profit >= 0) return false;
+        if (state.filter === "note" && !h.note) return false;
+        if (q && !h.code.toLowerCase().includes(q) && !h.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      rows.sort((a, b) => {
+        const av = a[state.sortKey];
+        const bv = b[state.sortKey];
+        if (av === bv) return 0;
+        if (av === null || av === undefined) return 1;
+        if (bv === null || bv === undefined) return -1;
+        const cmp = typeof av === "string" ? av.localeCompare(bv, "zh-Hant") : av - bv;
+        return state.sortDir === "asc" ? cmp : -cmp;
+      });
+
+      // Update filter button counts
+      const profitCount = snap.holdings.filter((h) => h.profit > 0).length;
+      const lossCount = snap.holdings.filter((h) => h.profit < 0).length;
+      const noteCount = snap.holdings.filter((h) => Boolean(h.note)).length;
+      $("holdingFilters").querySelector('[data-filter="all"]').textContent = `全部 (${snap.holdings.length})`;
+      $("holdingFilters").querySelector('[data-filter="profit"]').textContent = `獲利 (${profitCount})`;
+      $("holdingFilters").querySelector('[data-filter="loss"]').textContent = `虧損 (${lossCount})`;
+      $("holdingFilters").querySelector('[data-filter="note"]').textContent = `有備註 (${noteCount})`;
+
+      $("holdingsTbody").innerHTML = rows.length
+        ? rows
+            .map((h) => {
+              const closes = stocks[h.code].history.map((x) => x.close_price);
+              return `
+                <tr class="clickable" data-code="${h.code}">
+                  <td class="num"><strong>${h.code}</strong></td>
+                  <td><strong>${h.name}</strong></td>
+                  <td>${makeSparkline(closes)}</td>
+                  <td class="num">${fmtAuto(h.shares)}</td>
+                  <td class="num">${fmtAuto(h.cost_per_share)}</td>
+                  <td class="num">${fmtAuto(h.total_cost)}</td>
+                  <td class="num"><strong>${fmtAuto(h.close_price, 2)}</strong></td>
+                  <td class="num">${formatChangeBadge(h.price_change, h.price_change_text)}</td>
+                  <td class="num ${clsBySign(h.profit)}"><strong>${fmtSigned(h.profit, 1)}</strong></td>
+                  <td class="num ${clsBySign(h.return_pct)}"><strong>${fmtSigned(h.return_pct, 2, "%")}</strong></td>
+                  <td class="num ${clsBySign(h.foreign_net_lots)}">${fmtSigned(h.foreign_net_lots, 2)}</td>
+                  <td class="num ${clsBySign(h.trust_net_lots)}">${fmtSigned(h.trust_net_lots, 2)}</td>
+                  <td>${h.note ? `<span class="badge info">${h.note}</span>` : `<span style="color:var(--text-light)">-</span>`}</td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="13" style="text-align:center; padding:24px; color:var(--text-light);">沒有符合條件的持股</td></tr>`;
+
+      $("holdingsTbody").querySelectorAll("tr.clickable").forEach((tr) => {
+        tr.addEventListener("click", () => setView("stock", tr.dataset.code));
+      });
+
+      // Position adjustments table
+      const adjs = portfolio_summary.position_adjustments;
+      $("adjCountBadge").textContent = `共 ${adjs.length} 筆`;
+      $("adjTbody").innerHTML = adjs
+        .map(
+          (a) => `
+          <tr class="clickable" data-code="${a.code}">
+            <td class="num">${a.date}</td>
+            <td><strong>${a.code}</strong> ${a.name}</td>
+            <td style="text-align:center;"><span class="badge ${a.action === "increase" ? "up" : "down"}">${a.action === "increase" ? "加碼" : "減碼"}</span></td>
+            <td class="num">${a.shares_before} → ${a.shares_after} (${fmtSigned(a.shares_delta)})</td>
+            <td class="num">${a.cost_per_share_before} → ${a.cost_per_share_after}</td>
+            <td class="num ${a.total_cost_delta > 0 ? "up" : "down"}">${fmtSigned(a.total_cost_delta)} 元</td>
+          </tr>
+        `
+        )
+        .join("");
+      $("adjTbody").querySelectorAll("tr.clickable").forEach((tr) => {
+        tr.addEventListener("click", () => setView("stock", tr.dataset.code));
+      });
+
+      // Institutional flow table (sorted by cumulative trust+foreign abs/net)
+      const stockArr = Object.values(stocks).sort(
+        (a, b) => Math.abs(b.period_stats.cumulative_trust_net_lots) + Math.abs(b.period_stats.cumulative_foreign_net_lots) -
+                  (Math.abs(a.period_stats.cumulative_trust_net_lots) + Math.abs(a.period_stats.cumulative_foreign_net_lots))
+      );
+      $("instTbody").innerHTML = stockArr
+        .map((st) => {
+          const ps = st.period_stats;
+          const lt = st.latest;
+          return `
+            <tr class="clickable" data-code="${st.code}">
+              <td class="num"><strong>${st.code}</strong></td>
+              <td>${st.name}</td>
+              <td class="num ${clsBySign(ps.cumulative_foreign_net_lots)}">${fmtSigned(ps.cumulative_foreign_net_lots, 1)}</td>
+              <td class="num ${clsBySign(ps.cumulative_trust_net_lots)}">${fmtSigned(ps.cumulative_trust_net_lots, 1)}</td>
+              <td class="num ${clsBySign(ps.close_change_pct)}">${fmtSigned(ps.close_change_pct, 2, "%")}</td>
+              <td class="num ${clsBySign(lt.return_pct)}">${fmtSigned(lt.return_pct, 2, "%")}</td>
+            </tr>
+          `;
+        })
+        .join("");
+      $("instTbody").querySelectorAll("tr.clickable").forEach((tr) => {
+        tr.addEventListener("click", () => setView("stock", tr.dataset.code));
+      });
+    }
+
+    function renderStockView() {
+      const { stocks, metadata } = state.data;
+      const codes = Object.keys(stocks);
+      const stock = stocks[state.selectedCode] || stocks[codes[0]];
+      const hist = stock.history;
+      const latest = stock.latest;
+      const latestHist = hist[hist.length - 1];
+      const ps = stock.period_stats;
+
+      // Stock quick chips
+      $("stockChipsBar").innerHTML = codes
+        .map((c) => {
+          const s = stocks[c];
+          const ret = s.latest.return_pct;
+          return `
+            <button class="stock-chip ${c === stock.code ? "active" : ""}" data-code="${c}">
+              <span class="num"><strong>${c}</strong></span>
+              <span>${s.name}</span>
+              <span class="num ${clsBySign(ret)}">${fmtSigned(ret, 1, "%")}</span>
+            </button>
+          `;
+        })
+        .join("");
+      $("stockChipsBar").querySelectorAll(".stock-chip").forEach((btn) => {
+        btn.addEventListener("click", () => setView("stock", btn.dataset.code));
+      });
+
+      $("stockHeroTitle").innerHTML = `<span class="num">${stock.code}</span> ${stock.name}`;
+      $("stockNoteBadge").innerHTML = latest.note
+        ? `<span class="badge info">策略備註：${latest.note}</span>`
+        : `<span class="badge flat">無備註</span>`;
+
+      // Stock KPIs
+      $("stockKpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label"><span>最新收盤 (${latest.date})</span>${formatChangeBadge(latestHist.price_change, latestHist.price_change_text)}</div>
+          <div class="kpi-value num ${clsBySign(latestHist.price_change)}">${fmtAuto(latest.close_price, 2)} 元</div>
+          <div class="kpi-sub">9日區間 ${fmtAuto(ps.close_min, 2)} ～ ${fmtAuto(ps.close_max, 2)}（期間 <span class="${clsBySign(ps.close_change_pct)}">${fmtSigned(ps.close_change_pct, 2, "%")}</span>）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>持股與成本結構</span><span class="badge flat">佔比 ${latest.cost_weight_pct}%</span></div>
+          <div class="kpi-value num">${fmtAuto(latest.shares)} 股</div>
+          <div class="kpi-sub">每股成本 ${fmtAuto(latest.cost_per_share)} 元 ／ 總成本 ${fmtAuto(latest.total_cost)} 元</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>最新收益 / 市值</span></div>
+          <div class="kpi-value num ${clsBySign(latest.profit)}">${fmtSigned(latest.profit, 1)} 元</div>
+          <div class="kpi-sub">目前市值 ${fmtAuto(latest.market_value, 1)} 元</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>收益百分比</span></div>
+          <div class="kpi-value num ${clsBySign(latest.return_pct)}">${fmtSigned(latest.return_pct, 2, "%")}</div>
+          <div class="kpi-sub">期間區間 ${fmtSigned(ps.return_pct_min, 2, "%")} ～ ${fmtSigned(ps.return_pct_max, 2, "%")}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>9日累計外資買賣超</span></div>
+          <div class="kpi-value num ${clsBySign(ps.cumulative_foreign_net_lots)}">${fmtSigned(ps.cumulative_foreign_net_lots, 2)} 張</div>
+          <div class="kpi-sub">最新當日：<span class="${clsBySign(latestHist.foreign_net_lots)}">${fmtSigned(latestHist.foreign_net_lots, 2)} 張</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>9日累計投信買賣超</span></div>
+          <div class="kpi-value num ${clsBySign(ps.cumulative_trust_net_lots)}">${fmtSigned(ps.cumulative_trust_net_lots, 2)} 張</div>
+          <div class="kpi-sub">最新當日：<span class="${clsBySign(latestHist.trust_net_lots)}">${fmtSigned(latestHist.trust_net_lots, 2)} 張</span></div>
+        </div>
+      `;
+
+      // 6 Charts for this Stock
+      const dates = hist.map((h) => h.date);
+      const grid = $("stockChartsGrid");
+      grid.innerHTML = "";
+
+      // 1. Close Price
+      const closes = hist.map((h) => h.close_price);
+      renderLineChartCard(grid, {
+        title: "收盤",
+        subtitle: "每日收盤價（漲紅／跌綠）與每股成本參考線",
+        latestDisplay: `${fmtAuto(latest.close_price, 2)} 元`,
+        latestClass: clsBySign(latestHist.price_change ?? (closes[closes.length - 1] - closes[closes.length - 2])),
+        dates,
+        values: closes,
+        colorMode: "delta",
+        refLine: { value: latest.cost_per_share, label: `成本 ${latest.cost_per_share}` },
+        valueFormatter: (v) => `${fmtAuto(v, 2)} 元`,
+        yAxisFormatter: (v) => fmtAuto(v, 1),
+      });
+
+      // 2. Profit
+      const profits = hist.map((h) => h.profit);
+      renderLineChartCard(grid, {
+        title: "收益",
+        subtitle: "未實現損益（正收益紅／負虧損綠）",
+        latestDisplay: `${fmtSigned(latest.profit, 1)} 元`,
+        latestClass: clsBySign(latest.profit),
+        dates,
+        values: profits,
+        colorMode: "zero",
+        valueFormatter: (v) => `${fmtSigned(v, 1)} 元`,
+        yAxisFormatter: (v) => Math.abs(v) >= 10000 ? `${(v / 10000).toFixed(1)}萬` : fmtAuto(v, 0),
+      });
+
+      // 3. Return %
+      const returns = hist.map((h) => h.return_pct);
+      renderLineChartCard(grid, {
+        title: "收益百分比",
+        subtitle: "報酬率 %（正紅／負綠）",
+        latestDisplay: fmtSigned(latest.return_pct, 2, "%"),
+        latestClass: clsBySign(latest.return_pct),
+        dates,
+        values: returns,
+        colorMode: "zero",
+        refLine: latest.note && latest.note.includes("12%") ? { value: 12, label: "目標 12%" } : null,
+        valueFormatter: (v) => fmtSigned(v, 2, "%"),
+        yAxisFormatter: (v) => `${v.toFixed(0)}%`,
+      });
+
+      // 4. Foreign Net Lots
+      const foreigns = hist.map((h) => h.foreign_net_lots);
+      renderLineChartCard(grid, {
+        title: "外資(張)",
+        subtitle: "外資每日買賣超（買超紅／賣超綠）",
+        latestDisplay: `${fmtSigned(latestHist.foreign_net_lots, 2)} 張`,
+        latestClass: clsBySign(latestHist.foreign_net_lots),
+        dates,
+        values: foreigns,
+        colorMode: "zero",
+        valueFormatter: (v) => `${fmtSigned(v, 3)} 張`,
+        yAxisFormatter: (v) => Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(1)}k` : fmtAuto(v, 0),
+      });
+
+      // 5. Trust Net Lots
+      const trusts = hist.map((h) => h.trust_net_lots);
+      renderLineChartCard(grid, {
+        title: "投信(張)",
+        subtitle: "投信每日買賣超（買超紅／賣超綠）",
+        latestDisplay: `${fmtSigned(latestHist.trust_net_lots, 2)} 張`,
+        latestClass: clsBySign(latestHist.trust_net_lots),
+        dates,
+        values: trusts,
+        colorMode: "zero",
+        valueFormatter: (v) => `${fmtSigned(v, 3)} 張`,
+        yAxisFormatter: (v) => Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(1)}k` : fmtAuto(v, 0),
+      });
+
+      // 6. Daily Price Change
+      const changes = hist.map((h) => h.price_change);
+      renderLineChartCard(grid, {
+        title: "漲跌",
+        subtitle: "每日股價漲跌（▲漲紅／▼跌綠；12/01～03 原始為 -）",
+        latestDisplay: latestHist.price_change === null ? "-" : (latestHist.price_change > 0 ? `▲${fmtNum(latestHist.price_change, 2)}` : latestHist.price_change < 0 ? `▼${fmtNum(Math.abs(latestHist.price_change), 2)}` : "--"),
+        latestClass: clsBySign(latestHist.price_change),
+        dates,
+        values: changes,
+        colorMode: "explicit_delta",
+        valueFormatter: (v) => (v > 0 ? `▲${fmtNum(v, 2)} 元` : v < 0 ? `▼${fmtNum(Math.abs(v), 2)} 元` : "平盤 (0)"),
+        yAxisFormatter: (v) => fmtAuto(v, 1),
+      });
+
+      // Stock Position Adjustments
+      const adjs = stock.position_adjustments || [];
+      if (adjs.length) {
+        $("stockAdjCard").classList.remove("hidden");
+        $("stockAdjTbody").innerHTML = adjs
+          .map(
+            (a) => `
+            <tr>
+              <td class="num">${a.date}</td>
+              <td><strong>${a.code}</strong> ${a.name}</td>
+              <td style="text-align:center;"><span class="badge ${a.action === "increase" ? "up" : "down"}">${a.action === "increase" ? "加碼" : "減碼"}</span></td>
+              <td class="num">${a.shares_before} → ${a.shares_after} (${fmtSigned(a.shares_delta)})</td>
+              <td class="num">${a.cost_per_share_before} → ${a.cost_per_share_after}</td>
+              <td class="num ${a.total_cost_delta > 0 ? "up" : "down"}">${fmtSigned(a.total_cost_delta)} 元</td>
+            </tr>
+          `
+          )
+          .join("");
+      } else {
+        $("stockAdjCard").classList.add("hidden");
+      }
+
+      // Stock History Table
+      $("stockHistoryTitle").textContent = `每日交易明細（${dates[0]} ～ ${dates[dates.length - 1]}）`;
+      $("stockHistoryTbody").innerHTML = [...hist]
+        .reverse()
+        .map(
+          (h) => `
+          <tr>
+            <td class="num"><strong>${h.date}</strong></td>
+            <td class="num">${fmtAuto(h.shares)}</td>
+            <td class="num">${fmtAuto(h.cost_per_share)}</td>
+            <td class="num">${fmtAuto(h.total_cost)}</td>
+            <td class="num"><strong>${fmtAuto(h.close_price, 2)}</strong></td>
+            <td class="num">${fmtAuto(h.market_value, 1)}</td>
+            <td class="num">${formatChangeBadge(h.price_change, h.price_change_text)}</td>
+            <td class="num ${clsBySign(h.profit)}"><strong>${fmtSigned(h.profit, 1)}</strong></td>
+            <td class="num ${clsBySign(h.return_pct)}"><strong>${fmtSigned(h.return_pct, 2, "%")}</strong></td>
+            <td class="num ${clsBySign(h.foreign_net_lots)}">${fmtSigned(h.foreign_net_lots, 2)}</td>
+            <td class="num ${clsBySign(h.trust_net_lots)}">${fmtSigned(h.trust_net_lots, 2)}</td>
+            <td>${h.note ? `<span class="badge info">${h.note}</span>` : `<span style="color:var(--text-light)">-</span>`}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    // Event bindings
+    $("tabAll").addEventListener("click", () => setView("all"));
+    $("tabStock").addEventListener("click", () => setView("stock"));
+    $("backToAllBtn").addEventListener("click", () => setView("all"));
+
+    $("dateSelect").addEventListener("change", (e) => {
+      state.selectedDate = e.target.value;
+      renderAllView();
+    });
+
+    $("stockSelect").addEventListener("change", (e) => {
+      setView("stock", e.target.value);
+    });
+
+    $("prevStockBtn").addEventListener("click", () => {
+      const codes = Object.keys(state.data.stocks);
+      const idx = codes.indexOf(state.selectedCode);
+      const prev = codes[(idx - 1 + codes.length) % codes.length];
+      setView("stock", prev);
+    });
+
+    $("nextStockBtn").addEventListener("click", () => {
+      const codes = Object.keys(state.data.stocks);
+      const idx = codes.indexOf(state.selectedCode);
+      const next = codes[(idx + 1) % codes.length];
+      setView("stock", next);
+    });
+
+    $("allCloseMode").addEventListener("change", (e) => {
+      state.allCloseMode = e.target.value;
+      renderAllView();
+    });
+
+    $("holdingFilters").querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("holdingFilters").querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderAllView();
+      });
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderAllView();
+    });
+
+    $("holdingsTable").querySelectorAll("th.sortable").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === "code" || key === "name" ? "asc" : "desc";
+        }
+        renderAllView();
+      });
+    });
+
+    $("reloadBtn").addEventListener("click", loadFromFetch);
+
+    $("monthSelect").addEventListener("change", (e) => {
+      const entry = state.monthsRegistry[e.target.value];
+      if (entry) {
+        $("importBanner").classList.add("hidden");
+        initDashboard(entry.data, entry.sourceLabel, entry.fileName);
+      }
+    });
+
+    $("downloadJsonBtn").addEventListener("click", () => {
+      if (state.data && state.currentFileName) {
+        saveJsonFileInteractive(state.data, state.currentFileName);
+      }
+    });
+
+    $("bannerDownloadBtn").addEventListener("click", () => {
+      if (state.data && state.currentFileName) {
+        saveJsonFileInteractive(state.data, state.currentFileName);
+      }
+    });
+
+    $("bannerCloseBtn").addEventListener("click", () => {
+      $("importBanner").classList.add("hidden");
+    });
+
+    // Boot
+    loadFromFetch();
+  </script>
+</body>
+</html>
