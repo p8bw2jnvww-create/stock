@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>阿股股 2026/12 投資組合與個股儀表板</title>
+  <title>阿劉劉投資組合儀表板</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -591,7 +591,7 @@
       <div class="brand">
         <div class="brand-icon">股</div>
         <div>
-          <h1 id="appTitle">阿股股投資組合儀表板</h1>
+          <h1 id="appTitle">阿劉劉投資組合儀表板</h1>
           <div class="brand-sub">
             <span id="metaSource">資料來源：載入中…</span>
             <span id="metaRange"></span>
@@ -609,11 +609,11 @@
         <select id="dateSelect" title="選擇快照日期" aria-label="選擇快照日期"></select>
         <select id="stockSelect" title="選擇個股" aria-label="選擇個股"></select>
 
-        <label class="btn btn-primary" style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="匯入每月 Excel (.xlsx) 自動產生 stock_yyyymm.json">
+        <label id="importExcelLabel" class="btn btn-primary" style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="匯入每月 Excel (.xlsx) 自動產生 stock_yyyymm.json">
           匯入 Excel (.xlsx)
           <input type="file" id="excelInput" accept=".xlsx" style="display:none;" />
         </label>
-        <label class="btn" style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="匯入現有 stock_yyyymm.json">
+        <label id="importJsonLabel" class="btn" style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="匯入現有 stock_yyyymm.json">
           匯入 JSON
           <input type="file" id="fileInput" accept=".json,application/json" style="display:none;" />
         </label>
@@ -633,7 +633,7 @@
       <h2>請匯入 Excel (.xlsx) 或選擇 JSON 檔案</h2>
       <p id="fallbackReason"></p>
       <p>您可以直接匯入每月台股 <span class="code-inline">.xlsx</span> 檔案（將自動轉換為 <span class="code-inline">stock_yyyymm.json</span> 並立即顯示儀表板與下載），或選取已產生的 <span class="code-inline">stock_yyyymm.json</span>。若希望自動讀取目錄下的 JSON，可於資料夾執行 <span class="code-inline">python -m http.server 8000</span>。</p>
-      <div style="margin-top: 16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <div id="fallbackImportActions" style="margin-top: 16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
         <label class="btn btn-primary" style="display:inline-block; cursor:pointer;">
           匯入 Excel (.xlsx) 產生 stock_yyyymm.json
           <input type="file" id="fallbackExcelInput" accept=".xlsx" style="display:none;" />
@@ -1541,13 +1541,25 @@
       }
 
       const periodLabel = data.metadata.period ? data.metadata.period.replace("-", "/") : `${yyyymm.slice(0, 4)}/${yyyymm.slice(4, 6)}`;
-      $("appTitle").textContent = `阿股股 ${periodLabel} 投資組合儀表板`;
+      const titleText = state.appVersion ? `阿劉劉投資組合儀表板 ${state.appVersion}` : "阿劉劉投資組合儀表板";
+      $("appTitle").textContent = titleText;
       $("metaSource").textContent = `資料來源：${sourceName}`;
       $("metaRange").textContent = `• ${dates[0]} ～ ${dates[dates.length - 1]}（共 ${dates.length} 個交易日、${stockCodes.length} 檔）`;
 
+      // Check if running on localhost; hide import & download features otherwise
+      const isLocalhost = window.location.hostname === "localhost";
+      if (!isLocalhost) {
+        ["importExcelLabel", "importJsonLabel", "downloadJsonBtn", "fallbackImportActions", "bannerDownloadBtn"].forEach((id) => {
+          const el = $(id);
+          if (el) el.style.display = "none";
+        });
+      }
+
       // Update download button
-      $("downloadJsonBtn").textContent = `下載 ${state.currentFileName}`;
-      $("downloadJsonBtn").classList.remove("hidden");
+      if (isLocalhost) {
+        $("downloadJsonBtn").textContent = `下載 ${state.currentFileName}`;
+        $("downloadJsonBtn").classList.remove("hidden");
+      }
 
       // Populate month selector if >= 1 month registered
       const months = Object.keys(state.monthsRegistry).sort().reverse();
@@ -2498,7 +2510,23 @@
       $("importBanner").classList.add("hidden");
     });
 
+    async function loadConfig() {
+      try {
+        const res = await fetch("config.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const cfg = await res.json();
+        if (cfg && cfg.VER) {
+          state.appVersion = String(cfg.VER).trim();
+          $("appTitle").textContent = `阿劉劉投資組合儀表板 ${state.appVersion}`;
+          document.title = `阿劉劉投資組合儀表板 ${state.appVersion}`;
+        }
+      } catch (err) {
+        // Ignore if config.json is unavailable
+      }
+    }
+
     // Boot
+    loadConfig();
     loadFromFetch();
   </script>
 </body>
