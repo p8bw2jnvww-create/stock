@@ -16,9 +16,10 @@
       "2026-12-11",
       "2026-12-14",
       "2026-12-15",
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-17"
     ],
-    "total_trading_days": 12,
+    "total_trading_days": 13,
     "total_stocks": 20,
     "currency": "TWD",
     "notes": {
@@ -30,16 +31,16 @@
     }
   },
   "portfolio_summary": {
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-17",
     "latest": {
       "total_cost": 2089276,
-      "total_market_value": 1374437.5,
-      "total_profit": -714838.5,
-      "roi_pct": -34.21,
+      "total_market_value": 1482500,
+      "total_profit": -606776,
+      "roi_pct": -29.04,
       "profitable_count": 2,
       "loss_count": 18,
-      "foreign_net_lots_sum": 18378.355,
-      "trust_net_lots_sum": -5722.218
+      "foreign_net_lots_sum": -8088.364,
+      "trust_net_lots_sum": 6321.716
     },
     "first_date": "2026-12-01",
     "first": {
@@ -54,9 +55,9 @@
     },
     "period_change": {
       "total_cost_delta": 95359,
-      "total_market_value_delta": -191080,
-      "total_profit_delta": -286439,
-      "roi_pct_delta": -12.72
+      "total_market_value_delta": -83017.5,
+      "total_profit_delta": -178376.5,
+      "roi_pct_delta": -7.55
     },
     "best_day": {
       "date": "2026-12-03",
@@ -69,8 +70,8 @@
       "roi_pct": -37.14
     },
     "cumulative_institutional_flow": {
-      "foreign_net_lots": -50386.829,
-      "trust_net_lots": 56776.512
+      "foreign_net_lots": -58475.193,
+      "trust_net_lots": 63098.228
     },
     "position_adjustments": [
       {
@@ -177,78 +178,78 @@
         {
           "code": "3105",
           "name": "穩懋",
-          "profit": 19600,
-          "return_pct": 22.58
+          "profit": 30200,
+          "return_pct": 34.79
         },
         {
           "code": "2301",
           "name": "光寶科",
-          "profit": 21450,
-          "return_pct": 11.14
+          "profit": 42350,
+          "return_pct": 22
         }
       ],
       "top_losses_by_amount": [
         {
           "code": "2449",
           "name": "京元電",
-          "profit": -130147.5,
-          "return_pct": -45.28
+          "profit": -114570,
+          "return_pct": -39.86
         },
         {
           "code": "2408",
           "name": "南亞科",
-          "profit": -96500,
-          "return_pct": -39.15
+          "profit": -87750,
+          "return_pct": -35.6
         },
         {
           "code": "8358",
           "name": "金居",
-          "profit": -82575,
-          "return_pct": -41.99
+          "profit": -72900,
+          "return_pct": -37.07
         },
         {
           "code": "2327",
           "name": "國巨",
-          "profit": -58140,
-          "return_pct": -59.01
+          "profit": -56400,
+          "return_pct": -57.25
         },
         {
           "code": "3374",
           "name": "精材",
-          "profit": -48400,
-          "return_pct": -48.79
+          "profit": -43400,
+          "return_pct": -43.75
         }
       ],
       "worst_return_pct": [
         {
           "code": "2327",
           "name": "國巨",
-          "profit": -58140,
-          "return_pct": -59.01
+          "profit": -56400,
+          "return_pct": -57.25
         },
         {
           "code": "6217",
           "name": "中探針",
-          "profit": -23940,
-          "return_pct": -58.97
-        },
-        {
-          "code": "2467",
-          "name": "志聖",
-          "profit": -33000,
-          "return_pct": -56.7
+          "profit": -22460,
+          "return_pct": -55.32
         },
         {
           "code": "2337",
           "name": "旺宏",
-          "profit": -39100,
-          "return_pct": -56.26
+          "profit": -37750,
+          "return_pct": -54.32
         },
         {
-          "code": "4991",
-          "name": "環宇-KY",
-          "profit": -38550,
-          "return_pct": -53.88
+          "code": "2467",
+          "name": "志聖",
+          "profit": -30500,
+          "return_pct": -52.41
+        },
+        {
+          "code": "6449",
+          "name": "鈺邦",
+          "profit": -24000,
+          "return_pct": -51.06
         }
       ],
       "largest_cost_weights": [
@@ -4797,6 +4798,382 @@
           "price_change_text": "▲6.50"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "sheet_name": "20261217",
+      "summary": {
+        "total_cost": 2089276,
+        "total_market_value": 1482500,
+        "total_profit": -606776,
+        "roi_pct": -29.04,
+        "profitable_count": 2,
+        "loss_count": 18,
+        "foreign_net_lots_sum": -8088.364,
+        "trust_net_lots_sum": 6321.716
+      },
+      "holdings": [
+        {
+          "rank": 1,
+          "code": "3105",
+          "name": "穩懋",
+          "note": null,
+          "shares": 200,
+          "cost_per_share": 434,
+          "total_cost": 86800,
+          "close_price": 585,
+          "market_value": 117000,
+          "profit": 30200,
+          "return_rate": 0.3479,
+          "return_pct": 34.79,
+          "foreign_net_lots": -1118,
+          "trust_net_lots": 301,
+          "price_change": 53,
+          "price_change_text": "▲53.00"
+        },
+        {
+          "rank": 2,
+          "code": "2301",
+          "name": "光寶科",
+          "note": "預備賣300股",
+          "shares": 1100,
+          "cost_per_share": 175,
+          "total_cost": 192500,
+          "close_price": 213.5,
+          "market_value": 234850,
+          "profit": 42350,
+          "return_rate": 0.22,
+          "return_pct": 22,
+          "foreign_net_lots": 2763.864,
+          "trust_net_lots": 382.028,
+          "price_change": 19,
+          "price_change_text": "▲19.00"
+        },
+        {
+          "rank": 3,
+          "code": "2454",
+          "name": "聯發科",
+          "note": null,
+          "shares": 14,
+          "cost_per_share": 3934,
+          "total_cost": 55076,
+          "close_price": 3610,
+          "market_value": 50540,
+          "profit": -4536,
+          "return_rate": -0.0824,
+          "return_pct": -8.24,
+          "foreign_net_lots": 1550.064,
+          "trust_net_lots": -559.701,
+          "price_change": 100,
+          "price_change_text": "▲100.00"
+        },
+        {
+          "rank": 4,
+          "code": "2317",
+          "name": "鴻海",
+          "note": null,
+          "shares": 100,
+          "cost_per_share": 256,
+          "total_cost": 25600,
+          "close_price": 216,
+          "market_value": 21600,
+          "profit": -4000,
+          "return_rate": -0.1562,
+          "return_pct": -15.62,
+          "foreign_net_lots": 4635.68,
+          "trust_net_lots": 66.693,
+          "price_change": 4,
+          "price_change_text": "▲4.00"
+        },
+        {
+          "rank": 5,
+          "code": "2313",
+          "name": "華通",
+          "note": null,
+          "shares": 750,
+          "cost_per_share": 227,
+          "total_cost": 170250,
+          "close_price": 186,
+          "market_value": 139500,
+          "profit": -30750,
+          "return_rate": -0.1806,
+          "return_pct": -18.06,
+          "foreign_net_lots": -14468.551,
+          "trust_net_lots": 6011.519,
+          "price_change": 12,
+          "price_change_text": "▲12.00"
+        },
+        {
+          "rank": 6,
+          "code": "4162",
+          "name": "智擎",
+          "note": null,
+          "shares": 100,
+          "cost_per_share": 69,
+          "total_cost": 6900,
+          "close_price": 55.4,
+          "market_value": 5540,
+          "profit": -1360,
+          "return_rate": -0.1971,
+          "return_pct": -19.71,
+          "foreign_net_lots": 120,
+          "trust_net_lots": 0,
+          "price_change": 2.4,
+          "price_change_text": "▲2.40"
+        },
+        {
+          "rank": 7,
+          "code": "2455",
+          "name": "全新",
+          "note": null,
+          "shares": 200,
+          "cost_per_share": 438,
+          "total_cost": 87600,
+          "close_price": 311,
+          "market_value": 62200,
+          "profit": -25400,
+          "return_rate": -0.29,
+          "return_pct": -29,
+          "foreign_net_lots": 664.672,
+          "trust_net_lots": -1485.771,
+          "price_change": 21.5,
+          "price_change_text": "▲21.50"
+        },
+        {
+          "rank": 8,
+          "code": "2492",
+          "name": "華新科",
+          "note": null,
+          "shares": 300,
+          "cost_per_share": 358,
+          "total_cost": 107400,
+          "close_price": 240.5,
+          "market_value": 72150,
+          "profit": -35250,
+          "return_rate": -0.3282,
+          "return_pct": -32.82,
+          "foreign_net_lots": -1190.476,
+          "trust_net_lots": -5,
+          "price_change": 21.5,
+          "price_change_text": "▲21.50"
+        },
+        {
+          "rank": 9,
+          "code": "5425",
+          "name": "台半",
+          "note": null,
+          "shares": 500,
+          "cost_per_share": 100,
+          "total_cost": 50000,
+          "close_price": 65.5,
+          "market_value": 32750,
+          "profit": -17250,
+          "return_rate": -0.345,
+          "return_pct": -34.5,
+          "foreign_net_lots": 304,
+          "trust_net_lots": 0,
+          "price_change": 3,
+          "price_change_text": "▲3.00"
+        },
+        {
+          "rank": 10,
+          "code": "2408",
+          "name": "南亞科",
+          "note": null,
+          "shares": 500,
+          "cost_per_share": 493,
+          "total_cost": 246500,
+          "close_price": 317.5,
+          "market_value": 158750,
+          "profit": -87750,
+          "return_rate": -0.356,
+          "return_pct": -35.6,
+          "foreign_net_lots": -502.489,
+          "trust_net_lots": 190.435,
+          "price_change": 17.5,
+          "price_change_text": "▲17.50"
+        },
+        {
+          "rank": 11,
+          "code": "8358",
+          "name": "金居",
+          "note": null,
+          "shares": 450,
+          "cost_per_share": 437,
+          "total_cost": 196650,
+          "close_price": 275,
+          "market_value": 123750,
+          "profit": -72900,
+          "return_rate": -0.3707,
+          "return_pct": -37.07,
+          "foreign_net_lots": -377,
+          "trust_net_lots": -333,
+          "price_change": 21.5,
+          "price_change_text": "▲21.50"
+        },
+        {
+          "rank": 12,
+          "code": "6257",
+          "name": "矽格",
+          "note": null,
+          "shares": 400,
+          "cost_per_share": 230,
+          "total_cost": 92000,
+          "close_price": 140.5,
+          "market_value": 56200,
+          "profit": -35800,
+          "return_rate": -0.3891,
+          "return_pct": -38.91,
+          "foreign_net_lots": -920.371,
+          "trust_net_lots": 529,
+          "price_change": 6.5,
+          "price_change_text": "▲6.50"
+        },
+        {
+          "rank": 13,
+          "code": "2449",
+          "name": "京元電",
+          "note": null,
+          "shares": 1005,
+          "cost_per_share": 286,
+          "total_cost": 287430,
+          "close_price": 172,
+          "market_value": 172860,
+          "profit": -114570,
+          "return_rate": -0.3986,
+          "return_pct": -39.86,
+          "foreign_net_lots": 765.296,
+          "trust_net_lots": 1284,
+          "price_change": 15.5,
+          "price_change_text": "▲15.50"
+        },
+        {
+          "rank": 14,
+          "code": "3374",
+          "name": "精材",
+          "note": null,
+          "shares": 200,
+          "cost_per_share": 496,
+          "total_cost": 99200,
+          "close_price": 279,
+          "market_value": 55800,
+          "profit": -43400,
+          "return_rate": -0.4375,
+          "return_pct": -43.75,
+          "foreign_net_lots": -155,
+          "trust_net_lots": 0,
+          "price_change": 25,
+          "price_change_text": "▲25.00"
+        },
+        {
+          "rank": 15,
+          "code": "4991",
+          "name": "環宇-KY",
+          "note": null,
+          "shares": 150,
+          "cost_per_share": 477,
+          "total_cost": 71550,
+          "close_price": 242,
+          "market_value": 36300,
+          "profit": -35250,
+          "return_rate": -0.4927,
+          "return_pct": -49.27,
+          "foreign_net_lots": 229,
+          "trust_net_lots": -209,
+          "price_change": 22,
+          "price_change_text": "▲22.00"
+        },
+        {
+          "rank": 16,
+          "code": "6449",
+          "name": "鈺邦",
+          "note": null,
+          "shares": 200,
+          "cost_per_share": 235,
+          "total_cost": 47000,
+          "close_price": 115,
+          "market_value": 23000,
+          "profit": -24000,
+          "return_rate": -0.5106,
+          "return_pct": -51.06,
+          "foreign_net_lots": 18.356,
+          "trust_net_lots": 0,
+          "price_change": 6.5,
+          "price_change_text": "▲6.50"
+        },
+        {
+          "rank": 17,
+          "code": "2467",
+          "name": "志聖",
+          "note": null,
+          "shares": 100,
+          "cost_per_share": 582,
+          "total_cost": 58200,
+          "close_price": 277,
+          "market_value": 27700,
+          "profit": -30500,
+          "return_rate": -0.5241,
+          "return_pct": -52.41,
+          "foreign_net_lots": -162.975,
+          "trust_net_lots": 33,
+          "price_change": 25,
+          "price_change_text": "▲25.00"
+        },
+        {
+          "rank": 18,
+          "code": "2337",
+          "name": "旺宏",
+          "note": null,
+          "shares": 500,
+          "cost_per_share": 139,
+          "total_cost": 69500,
+          "close_price": 63.5,
+          "market_value": 31750,
+          "profit": -37750,
+          "return_rate": -0.5432,
+          "return_pct": -54.32,
+          "foreign_net_lots": -154.566,
+          "trust_net_lots": 121,
+          "price_change": 2.7,
+          "price_change_text": "▲2.70"
+        },
+        {
+          "rank": 19,
+          "code": "6217",
+          "name": "中探針",
+          "note": null,
+          "shares": 200,
+          "cost_per_share": 203,
+          "total_cost": 40600,
+          "close_price": 90.7,
+          "market_value": 18140,
+          "profit": -22460,
+          "return_rate": -0.5532,
+          "return_pct": -55.32,
+          "foreign_net_lots": 255,
+          "trust_net_lots": 0,
+          "price_change": 7.4,
+          "price_change_text": "▲7.40"
+        },
+        {
+          "rank": 20,
+          "code": "2327",
+          "name": "國巨",
+          "note": null,
+          "shares": 120,
+          "cost_per_share": 821,
+          "total_cost": 98520,
+          "close_price": 351,
+          "market_value": 42120,
+          "profit": -56400,
+          "return_rate": -0.5725,
+          "return_pct": -57.25,
+          "foreign_net_lots": -344.868,
+          "trust_net_lots": -4.487,
+          "price_change": 14.5,
+          "price_change_text": "▲14.50"
+        }
+      ]
     }
   ],
   "stocks": {
@@ -4983,32 +5360,47 @@
           "price_change": 8.5,
           "price_change_text": "▲8.50",
           "note": "預備賣300股"
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 1100,
+          "cost_per_share": 175,
+          "total_cost": 192500,
+          "close_price": 213.5,
+          "market_value": 234850,
+          "profit": 42350,
+          "return_pct": 22,
+          "foreign_net_lots": 2763.864,
+          "trust_net_lots": 382.028,
+          "price_change": 19,
+          "price_change_text": "▲19.00",
+          "note": "預備賣300股"
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 1100,
         "cost_per_share": 175,
         "total_cost": 192500,
         "cost_weight_pct": 9.21,
-        "close_price": 194.5,
-        "market_value": 213950,
-        "profit": 21450,
-        "return_pct": 11.14,
+        "close_price": 213.5,
+        "market_value": 234850,
+        "profit": 42350,
+        "return_pct": 22,
         "note": "預備賣300股"
       },
       "period_stats": {
         "close_first": 215,
-        "close_last": 194.5,
-        "close_change": -20.5,
-        "close_change_pct": -9.53,
+        "close_last": 213.5,
+        "close_change": -1.5,
+        "close_change_pct": -0.7,
         "close_min": 186,
         "close_max": 230,
         "return_pct_min": 6.29,
         "return_pct_max": 31.43,
-        "cumulative_foreign_net_lots": -9312.195,
-        "cumulative_trust_net_lots": 14200.41
+        "cumulative_foreign_net_lots": -6548.331,
+        "cumulative_trust_net_lots": 14582.438
       }
     },
     "2313": {
@@ -5194,6 +5586,21 @@
           "price_change": 7,
           "price_change_text": "▲7.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 750,
+          "cost_per_share": 227,
+          "total_cost": 170250,
+          "close_price": 186,
+          "market_value": 139500,
+          "profit": -30750,
+          "return_pct": -18.06,
+          "foreign_net_lots": -14468.551,
+          "trust_net_lots": 6011.519,
+          "price_change": 12,
+          "price_change_text": "▲12.00",
+          "note": null
         }
       ],
       "position_adjustments": [
@@ -5213,28 +5620,28 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 750,
         "cost_per_share": 227,
         "total_cost": 170250,
         "cost_weight_pct": 8.15,
-        "close_price": 174,
-        "market_value": 130500,
-        "profit": -39750,
-        "return_pct": -23.35,
+        "close_price": 186,
+        "market_value": 139500,
+        "profit": -30750,
+        "return_pct": -18.06,
         "note": null
       },
       "period_stats": {
         "close_first": 222.5,
-        "close_last": 174,
-        "close_change": -48.5,
-        "close_change_pct": -21.8,
+        "close_last": 186,
+        "close_change": -36.5,
+        "close_change_pct": -16.4,
         "close_min": 167,
         "close_max": 235.5,
         "return_pct_min": -26.43,
         "return_pct_max": 3.74,
-        "cumulative_foreign_net_lots": -27127.063,
-        "cumulative_trust_net_lots": 33510.92
+        "cumulative_foreign_net_lots": -41595.614,
+        "cumulative_trust_net_lots": 39522.439
       }
     },
     "2317": {
@@ -5420,32 +5827,47 @@
           "price_change": 6,
           "price_change_text": "▲6.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 100,
+          "cost_per_share": 256,
+          "total_cost": 25600,
+          "close_price": 216,
+          "market_value": 21600,
+          "profit": -4000,
+          "return_pct": -15.62,
+          "foreign_net_lots": 4635.68,
+          "trust_net_lots": 66.693,
+          "price_change": 4,
+          "price_change_text": "▲4.00",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 100,
         "cost_per_share": 256,
         "total_cost": 25600,
         "cost_weight_pct": 1.23,
-        "close_price": 212,
-        "market_value": 21200,
-        "profit": -4400,
-        "return_pct": -17.19,
+        "close_price": 216,
+        "market_value": 21600,
+        "profit": -4000,
+        "return_pct": -15.62,
         "note": null
       },
       "period_stats": {
         "close_first": 226.5,
-        "close_last": 212,
-        "close_change": -14.5,
-        "close_change_pct": -6.4,
+        "close_last": 216,
+        "close_change": -10.5,
+        "close_change_pct": -4.64,
         "close_min": 206,
         "close_max": 228,
         "return_pct_min": -19.53,
         "return_pct_max": -10.94,
-        "cumulative_foreign_net_lots": 27371.173,
-        "cumulative_trust_net_lots": -5520.145
+        "cumulative_foreign_net_lots": 32006.853,
+        "cumulative_trust_net_lots": -5453.452
       }
     },
     "2327": {
@@ -5631,32 +6053,47 @@
           "price_change": 6.5,
           "price_change_text": "▲6.50",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 120,
+          "cost_per_share": 821,
+          "total_cost": 98520,
+          "close_price": 351,
+          "market_value": 42120,
+          "profit": -56400,
+          "return_pct": -57.25,
+          "foreign_net_lots": -344.868,
+          "trust_net_lots": -4.487,
+          "price_change": 14.5,
+          "price_change_text": "▲14.50",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 120,
         "cost_per_share": 821,
         "total_cost": 98520,
         "cost_weight_pct": 4.72,
-        "close_price": 336.5,
-        "market_value": 40380,
-        "profit": -58140,
-        "return_pct": -59.01,
+        "close_price": 351,
+        "market_value": 42120,
+        "profit": -56400,
+        "return_pct": -57.25,
         "note": null
       },
       "period_stats": {
         "close_first": 387,
-        "close_last": 336.5,
-        "close_change": -50.5,
-        "close_change_pct": -13.05,
+        "close_last": 351,
+        "close_change": -36,
+        "close_change_pct": -9.3,
         "close_min": 324,
         "close_max": 399.5,
         "return_pct_min": -60.54,
         "return_pct_max": -51.34,
-        "cumulative_foreign_net_lots": 672.489,
-        "cumulative_trust_net_lots": -6347.05
+        "cumulative_foreign_net_lots": 327.621,
+        "cumulative_trust_net_lots": -6351.537
       }
     },
     "2337": {
@@ -5842,32 +6279,47 @@
           "price_change": 4.2,
           "price_change_text": "▲4.20",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 500,
+          "cost_per_share": 139,
+          "total_cost": 69500,
+          "close_price": 63.5,
+          "market_value": 31750,
+          "profit": -37750,
+          "return_pct": -54.32,
+          "foreign_net_lots": -154.566,
+          "trust_net_lots": 121,
+          "price_change": 2.7,
+          "price_change_text": "▲2.70",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 500,
         "cost_per_share": 139,
         "total_cost": 69500,
         "cost_weight_pct": 3.33,
-        "close_price": 60.8,
-        "market_value": 30400,
-        "profit": -39100,
-        "return_pct": -56.26,
+        "close_price": 63.5,
+        "market_value": 31750,
+        "profit": -37750,
+        "return_pct": -54.32,
         "note": null
       },
       "period_stats": {
         "close_first": 74.2,
-        "close_last": 60.8,
-        "close_change": -13.4,
-        "close_change_pct": -18.06,
+        "close_last": 63.5,
+        "close_change": -10.7,
+        "close_change_pct": -14.42,
         "close_min": 56.6,
         "close_max": 74.3,
         "return_pct_min": -59.28,
         "return_pct_max": -46.55,
-        "cumulative_foreign_net_lots": -10299.806,
-        "cumulative_trust_net_lots": 216
+        "cumulative_foreign_net_lots": -10454.372,
+        "cumulative_trust_net_lots": 337
       }
     },
     "2408": {
@@ -6053,32 +6505,47 @@
           "price_change": 21.5,
           "price_change_text": "▲21.50",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 500,
+          "cost_per_share": 493,
+          "total_cost": 246500,
+          "close_price": 317.5,
+          "market_value": 158750,
+          "profit": -87750,
+          "return_pct": -35.6,
+          "foreign_net_lots": -502.489,
+          "trust_net_lots": 190.435,
+          "price_change": 17.5,
+          "price_change_text": "▲17.50",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 500,
         "cost_per_share": 493,
         "total_cost": 246500,
         "cost_weight_pct": 11.8,
-        "close_price": 300,
-        "market_value": 150000,
-        "profit": -96500,
-        "return_pct": -39.15,
+        "close_price": 317.5,
+        "market_value": 158750,
+        "profit": -87750,
+        "return_pct": -35.6,
         "note": null
       },
       "period_stats": {
         "close_first": 369,
-        "close_last": 300,
-        "close_change": -69,
-        "close_change_pct": -18.7,
+        "close_last": 317.5,
+        "close_change": -51.5,
+        "close_change_pct": -13.96,
         "close_min": 278.5,
         "close_max": 369,
         "return_pct_min": -43.51,
         "return_pct_max": -25.15,
-        "cumulative_foreign_net_lots": 7088.062,
-        "cumulative_trust_net_lots": -5877.302
+        "cumulative_foreign_net_lots": 6585.573,
+        "cumulative_trust_net_lots": -5686.867
       }
     },
     "2449": {
@@ -6264,6 +6731,21 @@
           "price_change": 5.5,
           "price_change_text": "▲5.50",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 1005,
+          "cost_per_share": 286,
+          "total_cost": 287430,
+          "close_price": 172,
+          "market_value": 172860,
+          "profit": -114570,
+          "return_pct": -39.86,
+          "foreign_net_lots": 765.296,
+          "trust_net_lots": 1284,
+          "price_change": 15.5,
+          "price_change_text": "▲15.50",
+          "note": null
         }
       ],
       "position_adjustments": [
@@ -6283,28 +6765,28 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 1005,
         "cost_per_share": 286,
         "total_cost": 287430,
         "cost_weight_pct": 13.76,
-        "close_price": 156.5,
-        "market_value": 157282.5,
-        "profit": -130147.5,
-        "return_pct": -45.28,
+        "close_price": 172,
+        "market_value": 172860,
+        "profit": -114570,
+        "return_pct": -39.86,
         "note": null
       },
       "period_stats": {
         "close_first": 200,
-        "close_last": 156.5,
-        "close_change": -43.5,
-        "close_change_pct": -21.75,
+        "close_last": 172,
+        "close_change": -28,
+        "close_change_pct": -14,
         "close_min": 151,
         "close_max": 209,
         "return_pct_min": -47.2,
         "return_pct_max": -26.92,
-        "cumulative_foreign_net_lots": -5447.036,
-        "cumulative_trust_net_lots": -6930.493
+        "cumulative_foreign_net_lots": -4681.74,
+        "cumulative_trust_net_lots": -5646.493
       }
     },
     "2454": {
@@ -6490,6 +6972,21 @@
           "price_change": 155,
           "price_change_text": "▲155.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 14,
+          "cost_per_share": 3934,
+          "total_cost": 55076,
+          "close_price": 3610,
+          "market_value": 50540,
+          "profit": -4536,
+          "return_pct": -8.24,
+          "foreign_net_lots": 1550.064,
+          "trust_net_lots": -559.701,
+          "price_change": 100,
+          "price_change_text": "▲100.00",
+          "note": null
         }
       ],
       "position_adjustments": [
@@ -6509,28 +7006,28 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 14,
         "cost_per_share": 3934,
         "total_cost": 55076,
         "cost_weight_pct": 2.64,
-        "close_price": 3510,
-        "market_value": 49140,
-        "profit": -5936,
-        "return_pct": -10.78,
+        "close_price": 3610,
+        "market_value": 50540,
+        "profit": -4536,
+        "return_pct": -8.24,
         "note": null
       },
       "period_stats": {
         "close_first": 4160,
-        "close_last": 3510,
-        "close_change": -650,
-        "close_change_pct": -15.62,
+        "close_last": 3610,
+        "close_change": -550,
+        "close_change_pct": -13.22,
         "close_min": 3355,
         "close_max": 4160,
         "return_pct_min": -14.72,
         "return_pct_max": 2.46,
-        "cumulative_foreign_net_lots": -1272.912,
-        "cumulative_trust_net_lots": -1640.728
+        "cumulative_foreign_net_lots": 277.152,
+        "cumulative_trust_net_lots": -2200.429
       }
     },
     "2455": {
@@ -6716,6 +7213,21 @@
           "price_change": 5,
           "price_change_text": "▲5.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 200,
+          "cost_per_share": 438,
+          "total_cost": 87600,
+          "close_price": 311,
+          "market_value": 62200,
+          "profit": -25400,
+          "return_pct": -29,
+          "foreign_net_lots": 664.672,
+          "trust_net_lots": -1485.771,
+          "price_change": 21.5,
+          "price_change_text": "▲21.50",
+          "note": null
         }
       ],
       "position_adjustments": [
@@ -6735,28 +7247,28 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 200,
         "cost_per_share": 438,
         "total_cost": 87600,
         "cost_weight_pct": 4.19,
-        "close_price": 289.5,
-        "market_value": 57900,
-        "profit": -29700,
-        "return_pct": -33.9,
+        "close_price": 311,
+        "market_value": 62200,
+        "profit": -25400,
+        "return_pct": -29,
         "note": null
       },
       "period_stats": {
         "close_first": 347,
-        "close_last": 289.5,
-        "close_change": -57.5,
-        "close_change_pct": -16.57,
+        "close_last": 311,
+        "close_change": -36,
+        "close_change_pct": -10.37,
         "close_min": 284.5,
         "close_max": 361,
         "return_pct_min": -35.05,
         "return_pct_max": -17.58,
-        "cumulative_foreign_net_lots": -3928.361,
-        "cumulative_trust_net_lots": 3957
+        "cumulative_foreign_net_lots": -3263.689,
+        "cumulative_trust_net_lots": 2471.229
       }
     },
     "2467": {
@@ -6942,32 +7454,47 @@
           "price_change": 3,
           "price_change_text": "▲3.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 100,
+          "cost_per_share": 582,
+          "total_cost": 58200,
+          "close_price": 277,
+          "market_value": 27700,
+          "profit": -30500,
+          "return_pct": -52.41,
+          "foreign_net_lots": -162.975,
+          "trust_net_lots": 33,
+          "price_change": 25,
+          "price_change_text": "▲25.00",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 100,
         "cost_per_share": 582,
         "total_cost": 58200,
         "cost_weight_pct": 2.79,
-        "close_price": 252,
-        "market_value": 25200,
-        "profit": -33000,
-        "return_pct": -56.7,
+        "close_price": 277,
+        "market_value": 27700,
+        "profit": -30500,
+        "return_pct": -52.41,
         "note": null
       },
       "period_stats": {
         "close_first": 278,
-        "close_last": 252,
-        "close_change": -26,
-        "close_change_pct": -9.35,
+        "close_last": 277,
+        "close_change": -1,
+        "close_change_pct": -0.36,
         "close_min": 243,
         "close_max": 290.5,
         "return_pct_min": -58.25,
         "return_pct_max": -50.09,
-        "cumulative_foreign_net_lots": -1698.269,
-        "cumulative_trust_net_lots": 1059
+        "cumulative_foreign_net_lots": -1861.244,
+        "cumulative_trust_net_lots": 1092
       }
     },
     "2492": {
@@ -7153,32 +7680,47 @@
           "price_change": 6.5,
           "price_change_text": "▲6.50",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 300,
+          "cost_per_share": 358,
+          "total_cost": 107400,
+          "close_price": 240.5,
+          "market_value": 72150,
+          "profit": -35250,
+          "return_pct": -32.82,
+          "foreign_net_lots": -1190.476,
+          "trust_net_lots": -5,
+          "price_change": 21.5,
+          "price_change_text": "▲21.50",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 300,
         "cost_per_share": 358,
         "total_cost": 107400,
         "cost_weight_pct": 5.14,
-        "close_price": 219,
-        "market_value": 65700,
-        "profit": -41700,
-        "return_pct": -38.83,
+        "close_price": 240.5,
+        "market_value": 72150,
+        "profit": -35250,
+        "return_pct": -32.82,
         "note": null
       },
       "period_stats": {
         "close_first": 251.5,
-        "close_last": 219,
-        "close_change": -32.5,
-        "close_change_pct": -12.92,
+        "close_last": 240.5,
+        "close_change": -11,
+        "close_change_pct": -4.37,
         "close_min": 207.5,
         "close_max": 270.5,
         "return_pct_min": -42.04,
         "return_pct_max": -24.44,
-        "cumulative_foreign_net_lots": -11377.326,
-        "cumulative_trust_net_lots": 691
+        "cumulative_foreign_net_lots": -12567.802,
+        "cumulative_trust_net_lots": 686
       }
     },
     "3105": {
@@ -7364,6 +7906,21 @@
           "price_change": 31,
           "price_change_text": "▲31.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 200,
+          "cost_per_share": 434,
+          "total_cost": 86800,
+          "close_price": 585,
+          "market_value": 117000,
+          "profit": 30200,
+          "return_pct": 34.79,
+          "foreign_net_lots": -1118,
+          "trust_net_lots": 301,
+          "price_change": 53,
+          "price_change_text": "▲53.00",
+          "note": null
         }
       ],
       "position_adjustments": [
@@ -7383,28 +7940,28 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 200,
         "cost_per_share": 434,
         "total_cost": 86800,
         "cost_weight_pct": 4.15,
-        "close_price": 532,
-        "market_value": 106400,
-        "profit": 19600,
-        "return_pct": 22.58,
+        "close_price": 585,
+        "market_value": 117000,
+        "profit": 30200,
+        "return_pct": 34.79,
         "note": null
       },
       "period_stats": {
         "close_first": 537,
-        "close_last": 532,
-        "close_change": -5,
-        "close_change_pct": -0.93,
+        "close_last": 585,
+        "close_change": 48,
+        "close_change_pct": 8.94,
         "close_min": 501,
         "close_max": 612,
         "return_pct_min": 15.44,
         "return_pct_max": 41.34,
-        "cumulative_foreign_net_lots": -8408,
-        "cumulative_trust_net_lots": 22518
+        "cumulative_foreign_net_lots": -9526,
+        "cumulative_trust_net_lots": 22819
       }
     },
     "3374": {
@@ -7590,31 +8147,46 @@
           "price_change": 8.5,
           "price_change_text": "▲8.50",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 200,
+          "cost_per_share": 496,
+          "total_cost": 99200,
+          "close_price": 279,
+          "market_value": 55800,
+          "profit": -43400,
+          "return_pct": -43.75,
+          "foreign_net_lots": -155,
+          "trust_net_lots": 0,
+          "price_change": 25,
+          "price_change_text": "▲25.00",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 200,
         "cost_per_share": 496,
         "total_cost": 99200,
         "cost_weight_pct": 4.75,
-        "close_price": 254,
-        "market_value": 50800,
-        "profit": -48400,
-        "return_pct": -48.79,
+        "close_price": 279,
+        "market_value": 55800,
+        "profit": -43400,
+        "return_pct": -43.75,
         "note": null
       },
       "period_stats": {
         "close_first": 383,
-        "close_last": 254,
-        "close_change": -129,
-        "close_change_pct": -33.68,
+        "close_last": 279,
+        "close_change": -104,
+        "close_change_pct": -27.15,
         "close_min": 245.5,
         "close_max": 383,
         "return_pct_min": -50.5,
         "return_pct_max": -22.78,
-        "cumulative_foreign_net_lots": 7612,
+        "cumulative_foreign_net_lots": 7457,
         "cumulative_trust_net_lots": -639
       }
     },
@@ -7801,31 +8373,46 @@
           "price_change": 0,
           "price_change_text": "--",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 100,
+          "cost_per_share": 69,
+          "total_cost": 6900,
+          "close_price": 55.4,
+          "market_value": 5540,
+          "profit": -1360,
+          "return_pct": -19.71,
+          "foreign_net_lots": 120,
+          "trust_net_lots": 0,
+          "price_change": 2.4,
+          "price_change_text": "▲2.40",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 100,
         "cost_per_share": 69,
         "total_cost": 6900,
         "cost_weight_pct": 0.33,
-        "close_price": 53,
-        "market_value": 5300,
-        "profit": -1600,
-        "return_pct": -23.19,
+        "close_price": 55.4,
+        "market_value": 5540,
+        "profit": -1360,
+        "return_pct": -19.71,
         "note": null
       },
       "period_stats": {
         "close_first": 47.4,
-        "close_last": 53,
-        "close_change": 5.6,
-        "close_change_pct": 11.81,
+        "close_last": 55.4,
+        "close_change": 8,
+        "close_change_pct": 16.88,
         "close_min": 46.5,
-        "close_max": 53.7,
+        "close_max": 55.4,
         "return_pct_min": -32.61,
-        "return_pct_max": -22.17,
-        "cumulative_foreign_net_lots": 84,
+        "return_pct_max": -19.71,
+        "cumulative_foreign_net_lots": 204,
         "cumulative_trust_net_lots": 377
       }
     },
@@ -8012,32 +8599,47 @@
           "price_change": 5.5,
           "price_change_text": "▲5.50",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 150,
+          "cost_per_share": 477,
+          "total_cost": 71550,
+          "close_price": 242,
+          "market_value": 36300,
+          "profit": -35250,
+          "return_pct": -49.27,
+          "foreign_net_lots": 229,
+          "trust_net_lots": -209,
+          "price_change": 22,
+          "price_change_text": "▲22.00",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 150,
         "cost_per_share": 477,
         "total_cost": 71550,
         "cost_weight_pct": 3.42,
-        "close_price": 220,
-        "market_value": 33000,
-        "profit": -38550,
-        "return_pct": -53.88,
+        "close_price": 242,
+        "market_value": 36300,
+        "profit": -35250,
+        "return_pct": -49.27,
         "note": null
       },
       "period_stats": {
         "close_first": 295,
-        "close_last": 220,
-        "close_change": -75,
-        "close_change_pct": -25.42,
+        "close_last": 242,
+        "close_change": -53,
+        "close_change_pct": -17.97,
         "close_min": 214.5,
         "close_max": 307,
         "return_pct_min": -55.03,
         "return_pct_max": -35.64,
-        "cumulative_foreign_net_lots": 1160,
-        "cumulative_trust_net_lots": -614
+        "cumulative_foreign_net_lots": 1389,
+        "cumulative_trust_net_lots": -823
       }
     },
     "5425": {
@@ -8223,31 +8825,46 @@
           "price_change": 2.9,
           "price_change_text": "▲2.90",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 500,
+          "cost_per_share": 100,
+          "total_cost": 50000,
+          "close_price": 65.5,
+          "market_value": 32750,
+          "profit": -17250,
+          "return_pct": -34.5,
+          "foreign_net_lots": 304,
+          "trust_net_lots": 0,
+          "price_change": 3,
+          "price_change_text": "▲3.00",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 500,
         "cost_per_share": 100,
         "total_cost": 50000,
         "cost_weight_pct": 2.39,
-        "close_price": 62.5,
-        "market_value": 31250,
-        "profit": -18750,
-        "return_pct": -37.5,
+        "close_price": 65.5,
+        "market_value": 32750,
+        "profit": -17250,
+        "return_pct": -34.5,
         "note": null
       },
       "period_stats": {
         "close_first": 73,
-        "close_last": 62.5,
-        "close_change": -10.5,
-        "close_change_pct": -14.38,
+        "close_last": 65.5,
+        "close_change": -7.5,
+        "close_change_pct": -10.27,
         "close_min": 59.6,
         "close_max": 74,
         "return_pct_min": -40.4,
         "return_pct_max": -26,
-        "cumulative_foreign_net_lots": 1132,
+        "cumulative_foreign_net_lots": 1436,
         "cumulative_trust_net_lots": 0
       }
     },
@@ -8434,31 +9051,46 @@
           "price_change": 1.4,
           "price_change_text": "▲1.40",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 200,
+          "cost_per_share": 203,
+          "total_cost": 40600,
+          "close_price": 90.7,
+          "market_value": 18140,
+          "profit": -22460,
+          "return_pct": -55.32,
+          "foreign_net_lots": 255,
+          "trust_net_lots": 0,
+          "price_change": 7.4,
+          "price_change_text": "▲7.40",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 200,
         "cost_per_share": 203,
         "total_cost": 40600,
         "cost_weight_pct": 1.94,
-        "close_price": 83.3,
-        "market_value": 16660,
-        "profit": -23940,
-        "return_pct": -58.97,
+        "close_price": 90.7,
+        "market_value": 18140,
+        "profit": -22460,
+        "return_pct": -55.32,
         "note": null
       },
       "period_stats": {
         "close_first": 110,
-        "close_last": 83.3,
-        "close_change": -26.7,
-        "close_change_pct": -24.27,
+        "close_last": 90.7,
+        "close_change": -19.3,
+        "close_change_pct": -17.55,
         "close_min": 81.9,
         "close_max": 112,
         "return_pct_min": -59.66,
         "return_pct_max": -44.83,
-        "cumulative_foreign_net_lots": -652,
+        "cumulative_foreign_net_lots": -397,
         "cumulative_trust_net_lots": 0
       }
     },
@@ -8645,6 +9277,21 @@
           "price_change": 8.5,
           "price_change_text": "▲8.50",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 400,
+          "cost_per_share": 230,
+          "total_cost": 92000,
+          "close_price": 140.5,
+          "market_value": 56200,
+          "profit": -35800,
+          "return_pct": -38.91,
+          "foreign_net_lots": -920.371,
+          "trust_net_lots": 529,
+          "price_change": 6.5,
+          "price_change_text": "▲6.50",
+          "note": null
         }
       ],
       "position_adjustments": [
@@ -8664,28 +9311,28 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 400,
         "cost_per_share": 230,
         "total_cost": 92000,
         "cost_weight_pct": 4.4,
-        "close_price": 134,
-        "market_value": 53600,
-        "profit": -38400,
-        "return_pct": -41.74,
+        "close_price": 140.5,
+        "market_value": 56200,
+        "profit": -35800,
+        "return_pct": -38.91,
         "note": null
       },
       "period_stats": {
         "close_first": 161.5,
-        "close_last": 134,
-        "close_change": -27.5,
-        "close_change_pct": -17.03,
+        "close_last": 140.5,
+        "close_change": -21,
+        "close_change_pct": -13,
         "close_min": 125.5,
         "close_max": 168,
         "return_pct_min": -45.43,
         "return_pct_max": -30.43,
-        "cumulative_foreign_net_lots": -6467.119,
-        "cumulative_trust_net_lots": 4384.9
+        "cumulative_foreign_net_lots": -7387.49,
+        "cumulative_trust_net_lots": 4913.9
       }
     },
     "6449": {
@@ -8871,31 +9518,46 @@
           "price_change": 4,
           "price_change_text": "▲4.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 200,
+          "cost_per_share": 235,
+          "total_cost": 47000,
+          "close_price": 115,
+          "market_value": 23000,
+          "profit": -24000,
+          "return_pct": -51.06,
+          "foreign_net_lots": 18.356,
+          "trust_net_lots": 0,
+          "price_change": 6.5,
+          "price_change_text": "▲6.50",
+          "note": null
         }
       ],
       "position_adjustments": [],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 200,
         "cost_per_share": 235,
         "total_cost": 47000,
         "cost_weight_pct": 2.25,
-        "close_price": 108.5,
-        "market_value": 21700,
-        "profit": -25300,
-        "return_pct": -53.83,
+        "close_price": 115,
+        "market_value": 23000,
+        "profit": -24000,
+        "return_pct": -51.06,
         "note": null
       },
       "period_stats": {
         "close_first": 143.5,
-        "close_last": 108.5,
-        "close_change": -35,
-        "close_change_pct": -24.39,
+        "close_last": 115,
+        "close_change": -28.5,
+        "close_change_pct": -19.86,
         "close_min": 104.5,
         "close_max": 147.5,
         "return_pct_min": -55.53,
         "return_pct_max": -37.23,
-        "cumulative_foreign_net_lots": 20.534,
+        "cumulative_foreign_net_lots": 38.89,
         "cumulative_trust_net_lots": 0
       }
     },
@@ -9082,6 +9744,21 @@
           "price_change": 15,
           "price_change_text": "▲15.00",
           "note": null
+        },
+        {
+          "date": "2026-12-17",
+          "shares": 450,
+          "cost_per_share": 437,
+          "total_cost": 196650,
+          "close_price": 275,
+          "market_value": 123750,
+          "profit": -72900,
+          "return_pct": -37.07,
+          "foreign_net_lots": -377,
+          "trust_net_lots": -333,
+          "price_change": 21.5,
+          "price_change_text": "▲21.50",
+          "note": null
         }
       ],
       "position_adjustments": [
@@ -9101,28 +9778,28 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "shares": 450,
         "cost_per_share": 437,
         "total_cost": 196650,
         "cost_weight_pct": 9.41,
-        "close_price": 253.5,
-        "market_value": 114075,
-        "profit": -82575,
-        "return_pct": -41.99,
+        "close_price": 275,
+        "market_value": 123750,
+        "profit": -72900,
+        "return_pct": -37.07,
         "note": null
       },
       "period_stats": {
         "close_first": 315.5,
-        "close_last": 253.5,
-        "close_change": -62,
-        "close_change_pct": -19.65,
+        "close_last": 275,
+        "close_change": -40.5,
+        "close_change_pct": -12.84,
         "close_min": 238.5,
         "close_max": 344,
         "return_pct_min": -45.42,
         "return_pct_max": -26.77,
-        "cumulative_foreign_net_lots": -9537,
-        "cumulative_trust_net_lots": 3431
+        "cumulative_foreign_net_lots": -9914,
+        "cumulative_trust_net_lots": 3098
       }
     }
   }
