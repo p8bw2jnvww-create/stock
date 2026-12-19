@@ -392,7 +392,7 @@
     .chart-tooltip {
       position: fixed;
       z-index: 100;
-      pointer-events: none;
+      pointer-events: auto;
       background: rgba(15, 23, 42, 0.94);
       color: #f8fafc;
       padding: 8px 11px;
@@ -405,11 +405,33 @@
     }
 
     .chart-tooltip .tt-date {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       font-weight: 700;
       color: #cbd5e1;
       border-bottom: 1px solid rgba(255,255,255,0.14);
       padding-bottom: 3px;
       margin-bottom: 4px;
+    }
+
+    .chart-tooltip .tt-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 15px;
+      line-height: 1;
+      padding: 0 2px;
+      margin: -2px -4px -2px 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-tooltip .tt-close:hover {
+      color: #f8fafc;
     }
 
     /* Card & Table */
@@ -1861,12 +1883,27 @@
             deltaHtml = `<div style="color:${dCls}; font-size:11px;">較前日：${fmtSigned(diff, 2)}</div>`;
           }
           const extra = subSeriesInfo ? subSeriesInfo(i) : "";
+          const hideTip = () => {
+            guide.style.display = "none";
+            dots.forEach((dt) => dt.circle.setAttribute("r", "3.6"));
+            tip.style.display = "none";
+          };
           tip.innerHTML = `
-            <div class="tt-date">${d}</div>
+            <div class="tt-date">
+              <span>${d}</span>
+              <button type="button" class="tt-close" aria-label="關閉">×</button>
+            </div>
             <div><strong>${title}：</strong><span class="num">${val === null ? "無紀錄 (-)" : valueFormatter(val, i)}</span></div>
             ${deltaHtml}
             ${extra}
           `;
+          const closeBtn = tip.querySelector(".tt-close");
+          if (closeBtn) {
+            closeBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              hideTip();
+            });
+          }
           tip.style.display = "block";
 
           const tipRect = tip.getBoundingClientRect();
