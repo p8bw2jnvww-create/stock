@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>阿劉劉投資組合儀表板</title>
+  <title>阿劉劉的儀表板</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -621,7 +621,7 @@
       <div class="brand">
         <div class="brand-icon">股</div>
         <div>
-          <h1 id="appTitle">阿劉劉投資組合儀表板</h1>
+          <h1 id="appTitle">阿劉劉的儀表板</h1>
           <div class="brand-sub">
             <span id="metaSource">資料來源：載入中…</span>
             <span id="metaRange"></span>
@@ -1571,7 +1571,7 @@
       }
 
       const periodLabel = data.metadata.period ? data.metadata.period.replace("-", "/") : `${yyyymm.slice(0, 4)}/${yyyymm.slice(4, 6)}`;
-      const titleText = state.appVersion ? `阿劉劉投資組合儀表板 ${state.appVersion}` : "阿劉劉投資組合儀表板";
+      const titleText = state.appVersion ? `阿劉劉的儀表板 ${state.appVersion}` : "阿劉劉的儀表板";
       $("appTitle").textContent = titleText;
       $("metaSource").textContent = `資料來源：${sourceName}`;
       $("metaRange").textContent = `• ${dates[0]} ～ ${dates[dates.length - 1]}（共 ${dates.length} 個交易日、${stockCodes.length} 檔）`;
@@ -2562,8 +2562,8 @@
         const cfg = await res.json();
         if (cfg && cfg.VER) {
           state.appVersion = String(cfg.VER).trim();
-          $("appTitle").textContent = `阿劉劉投資組合儀表板 ${state.appVersion}`;
-          document.title = `阿劉劉投資組合儀表板 ${state.appVersion}`;
+          $("appTitle").textContent = `阿劉劉的儀表板 ${state.appVersion}`;
+          document.title = `阿劉劉的儀表板 ${state.appVersion}`;
         }
       } catch (err) {
         // Ignore if config.json is unavailable
