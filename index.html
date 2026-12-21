@@ -731,7 +731,7 @@
                 <tr>
                   <th class="sortable" data-sort="code">代號</th>
                   <th class="sortable" data-sort="name">名稱</th>
-                  <th>9日收盤走勢</th>
+                  <th>收盤走勢</th>
                   <th class="sortable" data-sort="shares">股數</th>
                   <th class="sortable" data-sort="cost_per_share">每股成本</th>
                   <th class="sortable" data-sort="total_cost">總成本</th>
@@ -774,7 +774,7 @@
 
           <div class="card">
             <div class="card-toolbar">
-              <strong>個股 9 日累計法人買賣超排行</strong>
+              <strong>個股 累計法人買賣超排行</strong>
               <span class="badge flat">單位：張</span>
             </div>
             <div class="table-scroll">
@@ -2020,7 +2020,7 @@
             外資 <span class="${clsBySign(s.foreign_net_lots_sum)}">${fmtSigned(s.foreign_net_lots_sum, 1)}</span><br/>
             投信 <span class="${clsBySign(s.trust_net_lots_sum)}">${fmtSigned(s.trust_net_lots_sum, 1)}</span>
           </div>
-          <div class="kpi-sub">9日累計：外資 <span class="${clsBySign(portfolio_summary.cumulative_institutional_flow.foreign_net_lots)}">${fmtSigned(portfolio_summary.cumulative_institutional_flow.foreign_net_lots, 0)}</span> / 投信 <span class="${clsBySign(portfolio_summary.cumulative_institutional_flow.trust_net_lots)}">${fmtSigned(portfolio_summary.cumulative_institutional_flow.trust_net_lots, 0)}</span> 張</div>
+          <div class="kpi-sub">累計：外資 <span class="${clsBySign(portfolio_summary.cumulative_institutional_flow.foreign_net_lots)}">${fmtSigned(portfolio_summary.cumulative_institutional_flow.foreign_net_lots, 0)}</span> / 投信 <span class="${clsBySign(portfolio_summary.cumulative_institutional_flow.trust_net_lots)}">${fmtSigned(portfolio_summary.cumulative_institutional_flow.trust_net_lots, 0)}</span> 張</div>
         </div>
       `;
 
@@ -2308,7 +2308,7 @@
         <div class="kpi-card">
           <div class="kpi-label"><span>最新收盤 (${latest.date})</span>${formatChangeBadge(latestHist.price_change, latestHist.price_change_text)}</div>
           <div class="kpi-value num ${clsBySign(latestHist.price_change)}">${fmtAuto(latest.close_price, 2)} 元</div>
-          <div class="kpi-sub">9日區間 ${fmtAuto(ps.close_min, 2)} ～ ${fmtAuto(ps.close_max, 2)}（期間 <span class="${clsBySign(ps.close_change_pct)}">${fmtSigned(ps.close_change_pct, 2, "%")}</span>）</div>
+          <div class="kpi-sub">期間區間 ${fmtAuto(ps.close_min, 2)} ～ ${fmtAuto(ps.close_max, 2)}（期間 <span class="${clsBySign(ps.close_change_pct)}">${fmtSigned(ps.close_change_pct, 2, "%")}</span>）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label"><span>持股與成本結構</span><span class="badge flat">佔比 ${latest.cost_weight_pct}%</span></div>
@@ -2326,12 +2326,12 @@
           <div class="kpi-sub">期間區間 ${fmtSigned(ps.return_pct_min, 2, "%")} ～ ${fmtSigned(ps.return_pct_max, 2, "%")}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label"><span>9日累計外資買賣超</span></div>
+          <div class="kpi-label"><span>累計外資買賣超</span></div>
           <div class="kpi-value num ${clsBySign(ps.cumulative_foreign_net_lots)}">${fmtSigned(ps.cumulative_foreign_net_lots, 2)} 張</div>
           <div class="kpi-sub">最新當日：<span class="${clsBySign(latestHist.foreign_net_lots)}">${fmtSigned(latestHist.foreign_net_lots, 2)} 張</span></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label"><span>9日累計投信買賣超</span></div>
+          <div class="kpi-label"><span>累計投信買賣超</span></div>
           <div class="kpi-value num ${clsBySign(ps.cumulative_trust_net_lots)}">${fmtSigned(ps.cumulative_trust_net_lots, 2)} 張</div>
           <div class="kpi-sub">最新當日：<span class="${clsBySign(latestHist.trust_net_lots)}">${fmtSigned(latestHist.trust_net_lots, 2)} 張</span></div>
         </div>
