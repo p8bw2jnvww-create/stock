@@ -804,8 +804,10 @@
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h2 class="section-title" id="stockHeroTitle" style="font-size:20px;"></h2>
             <span id="stockNoteBadge"></span>
-            <select id="stockWebsiteSelect" class="btn" style="padding:5px 10px;" aria-label="選擇個股網站"></select>
-            <button type="button" class="btn" id="openStockWebsiteBtn" disabled>開啟</button>
+            <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:nowrap;">
+              <select id="stockWebsiteSelect" class="btn" style="padding:5px 10px;" aria-label="選擇個股網站"></select>
+              <button type="button" class="btn" id="openStockWebsiteBtn" style="white-space:nowrap;" disabled>開啟</button>
+            </div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn" id="prevStockBtn">← 上一檔</button>
