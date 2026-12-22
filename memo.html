@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新通知 - 阿劉劉的儀表板</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --up: #dc2626;
+      --up-bg: #fef2f2;
+      --up-border: #fecaca;
+      --accent: #2563eb;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .close-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #000000;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      z-index: 100;
+      padding: 0;
+    }
+
+    .close-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.06);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      padding: 20px 24px;
+      min-height: 200px;
+    }
+
+    .memo-content {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .status {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .error {
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--up-bg);
+      border: 1px solid var(--up-border);
+      color: var(--up);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="close-btn" id="closeBtn" title="關閉分頁" aria-label="關閉分頁">×</button>
+  <main>
+    <div class="card">
+      <div class="card-header">
+        <span>資料來源：<strong>memo.txt</strong></span>
+        <span id="updatedAt">載入中…</span>
+      </div>
+      <div class="card-body" id="contentArea">
+        <div class="status">正在讀取 memo.txt…</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    async function loadMemo() {
+      const contentArea = document.getElementById("contentArea");
+      const updatedAt = document.getElementById("updatedAt");
+      contentArea.innerHTML = '<div class="status">正在讀取 memo.txt…</div>';
+
+      try {
+        const res = await fetch(`memo.txt?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} ${res.statusText}`);
+        }
+        const text = await res.text();
+        if (!text.trim()) {
+          contentArea.innerHTML = '<div class="status">目前沒有通知內容。</div>';
+        } else {
+          const pre = document.createElement("div");
+          pre.className = "memo-content";
+          pre.textContent = text;
+          contentArea.innerHTML = "";
+          contentArea.appendChild(pre);
+        }
+        const now = new Date();
+        updatedAt.textContent = `最後讀取時間：${now.toLocaleString("zh-TW", { hour12: false })}`;
+      } catch (err) {
+        const isFileProtocol = location.protocol === "file:";
+        const hint = isFileProtocol
+          ? "（偵測到您是以 file:// 直接開啟，瀏覽器安全性限制會阻擋讀取本機檔案，請改用本機伺服器 http://localhost 開啟。）"
+          : "";
+        contentArea.innerHTML = `<div class="error">無法讀取 memo.txt：${err.message}${hint}</div>`;
+        updatedAt.textContent = "讀取失敗";
+      }
+    }
+
+    document.getElementById("closeBtn").addEventListener("click", () => window.close());
+    loadMemo();
+  </script>
+</body>
+</html>
