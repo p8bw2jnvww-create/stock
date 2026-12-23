@@ -1609,6 +1609,15 @@
       e.target.value = "";
     });
 
+    function getSortedStockCodesByReturn(stocks) {
+      return Object.keys(stocks).sort((a, b) => {
+        const ra = stocks[a]?.latest?.return_pct ?? -Infinity;
+        const rb = stocks[b]?.latest?.return_pct ?? -Infinity;
+        if (rb !== ra) return rb - ra;
+        return a.localeCompare(b, undefined, { numeric: true });
+      });
+    }
+
     function initDashboard(data, sourceName, outputFileName = null) {
       state.data = data;
       const dates = data.metadata.trading_dates;
@@ -1617,7 +1626,7 @@
       const yyyymm = data.metadata.yyyymm || dates[0].slice(0, 7).replace("-", "");
       state.currentFileName = outputFileName || data.metadata.output_file || `stock_${yyyymm}.json`;
 
-      const stockCodes = Object.keys(data.stocks);
+      const stockCodes = getSortedStockCodesByReturn(data.stocks);
       if (!state.selectedCode || !data.stocks[state.selectedCode]) {
         state.selectedCode = stockCodes[0];
       }
@@ -1661,7 +1670,7 @@
         .reverse()
         .join("");
 
-      // Populate stock selector (sorted by code)
+      // Populate stock selector (sorted by return_pct desc)
       $("stockSelect").innerHTML = stockCodes
         .map((c) => {
           const s = data.stocks[c];
@@ -2320,7 +2329,7 @@
 
     function renderStockView() {
       const { stocks, metadata } = state.data;
-      const codes = Object.keys(stocks);
+      const codes = getSortedStockCodesByReturn(stocks);
       const stock = stocks[state.selectedCode] || stocks[codes[0]];
       const hist = stock.history;
       const latest = stock.latest;
