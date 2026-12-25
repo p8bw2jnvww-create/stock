@@ -1880,7 +1880,11 @@
         hit.setAttribute("fill", "transparent");
         hit.style.cursor = "crosshair";
 
-        const showTt = (ev) => {
+        let dismissedIdx = null;
+        const showTt = (ev, force = false) => {
+          if (!force && dismissedIdx === i) return;
+          if (dismissedIdx !== null && dismissedIdx !== i) dismissedIdx = null;
+          if (force) dismissedIdx = null;
           const tip = $("chartTooltip");
           const valText = hasVal ? valueFormatter(v) : "無資料";
           const colorText = color === "#dc2626" ? "#f87171" : color === "#16a34a" ? "#4ade80" : "#cbd5e1";
@@ -1891,6 +1895,7 @@
           if (headerRow) {
             headerRow.addEventListener("click", (e) => {
               e.stopPropagation();
+              dismissedIdx = i;
               tip.style.display = "none";
             });
           }
@@ -1910,6 +1915,7 @@
         };
         hit.addEventListener("mouseenter", showTt);
         hit.addEventListener("mousemove", showTt);
+        hit.addEventListener("click", (ev) => showTt(ev, true));
         hit.addEventListener("mouseleave", () => {
           $("chartTooltip").style.display = "none";
         });
@@ -2155,7 +2161,11 @@
         hit.setAttribute("fill", "transparent");
         hit.style.cursor = "crosshair";
 
-        const showTip = (ev) => {
+        let dismissedIdx = null;
+        const showTip = (ev, force = false) => {
+          if (!force && dismissedIdx === i) return;
+          if (dismissedIdx !== null && dismissedIdx !== i) dismissedIdx = null;
+          if (force) dismissedIdx = null;
           const val = values[i];
           guide.setAttribute("x1", xAt(i));
           guide.setAttribute("x2", xAt(i));
@@ -2172,6 +2182,7 @@
           }
           const extra = subSeriesInfo ? subSeriesInfo(i) : "";
           const hideTip = () => {
+            dismissedIdx = i;
             guide.style.display = "none";
             dots.forEach((dt) => dt.circle.setAttribute("r", "3.6"));
             tip.style.display = "none";
@@ -2210,6 +2221,7 @@
 
         hit.addEventListener("mouseenter", showTip);
         hit.addEventListener("mousemove", showTip);
+        hit.addEventListener("click", (ev) => showTip(ev, true));
         hit.addEventListener("mouseleave", () => {
           guide.style.display = "none";
           dots.forEach((dt) => dt.circle.setAttribute("r", "3.6"));
@@ -2988,6 +3000,13 @@
         window.open(url, "_blank", "noopener,noreferrer");
       }
     });
+
+    window.addEventListener("scroll", () => {
+      const tip = $("chartTooltip");
+      if (tip && tip.style.display !== "none") {
+        tip.style.display = "none";
+      }
+    }, { capture: true, passive: true });
 
     async function loadConfig() {
       try {
