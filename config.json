@@ -1,5 +1,5 @@
 ﻿{
-    "VER": "ver:1.04",
+    "VER": "ver:1.05",
     "STOCK_WEBSITE": [
         {
             "CODE": "WANTGOO",
@@ -262,5 +262,17 @@
             "DESC1": "國巨",
             "CODE": "2327.TW"
         }
-    ]
+    ],
+    "STOCK_NEWS":{
+        "URL":"https://api.finmindtrade.com/api/v4/data?",
+        "METHOD":"GET",
+        "PARA":[
+            {                
+                "dataset":"TaiwanStockNews",
+                "data_id":"",
+                "start_date":"",                
+                "end_date":""
+            }
+        ]
+    }
 }

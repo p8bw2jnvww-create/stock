@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個股新聞 - 阿劉劉的儀表板</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --accent: #2563eb;
+      --accent-bg: #eff6ff;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-y: hidden;
+    }
+
+    body {
+      padding: 16px 20px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .param-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .label {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .stock-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-value {
+      padding: 3px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      cursor: pointer;
+    }
+
+    .date-value:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .nav-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .news-placeholder {
+      margin-top: 16px;
+      padding: 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .news-placeholder strong {
+      color: var(--text);
+    }
+
+    .news-area {
+      margin-top: 14px;
+    }
+
+    .news-status {
+      padding: 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .news-error {
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table.news-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    table.news-table th,
+    table.news-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.news-table th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    table.news-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.news-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .col-link {
+      width: 68px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .col-time {
+      width: 82px;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      color: var(--text-muted);
+    }
+
+    .col-source {
+      width: 120px;
+      white-space: nowrap;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 0;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .table-wrap {
+        border: none;
+        border-radius: 0;
+        overflow-x: visible;
+      }
+
+      table.news-table,
+      table.news-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      table.news-table thead {
+        display: none;
+      }
+
+      table.news-table tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      table.news-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      table.news-table td {
+        display: block;
+        padding: 0;
+        border-bottom: none;
+        width: auto;
+      }
+
+      .col-link {
+        order: 1;
+        width: auto;
+      }
+
+      .col-time {
+        order: 2;
+        width: auto;
+        font-size: 12px;
+      }
+
+      .col-source {
+        order: 3;
+        width: auto;
+        font-size: 12px;
+        flex: 1 1 auto;
+      }
+
+      .col-title {
+        order: 4;
+        flex: 1 0 100%;
+        max-width: 100%;
+        width: 100%;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .news-link {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+      background: var(--accent-bg);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .news-link:hover {
+      background: #dbeafe;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="param-group">
+      <span class="label">日期：</span>
+      <div class="date-nav">
+        <button type="button" class="nav-btn" id="prevDayBtn" title="前一天" aria-label="前一天">◀</button>
+        <input type="date" class="date-value" id="dateDisplay" aria-label="選擇日期" />
+        <button type="button" class="nav-btn" id="nextDayBtn" title="後一天" aria-label="後一天">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="news-area" id="newsContent">
+    <div class="news-status">正在讀取 config.json…</div>
+  </div>
+
+  <script>
+    function formatDateYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseYMD(str) {
+      if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+      const [y, m, d] = str.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+        return null;
+      }
+      return dt;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const stockSelect = params.get("stockSelect") || "";
+    const dateParam = params.get("date") || "";
+
+    let currentDate = parseYMD(dateParam) || new Date();
+    let stockNewsConfig = null;
+
+    function buildNewsUrl(dateText) {
+      if (!stockNewsConfig) return "";
+      const baseUrl = String(stockNewsConfig.URL || "");
+      const template = (Array.isArray(stockNewsConfig.PARA) && stockNewsConfig.PARA[0]) || {};
+      const qs = new URLSearchParams({
+        ...template,
+        data_id: stockSelect,
+        start_date: dateText,
+        end_date: dateText,
+      });
+      const sep = baseUrl.endsWith("?") || baseUrl.endsWith("&") ? "" : (baseUrl.includes("?") ? "&" : "?");
+      return `${baseUrl}${sep}${qs.toString()}`;
+    }
+
+    function extractTimeOnly(dateTimeStr) {
+      const s = String(dateTimeStr || "").trim();
+      if (!s) return "-";
+      const parts = s.split(/[ T]/);
+      return parts.length >= 2 ? parts[1] : s;
+    }
+
+    let lastNotifiedHeight = 0;
+
+    function notifyParentHeight() {
+      if (window.parent && window.parent !== window) {
+        requestAnimationFrame(() => {
+          const toolbar = document.querySelector(".toolbar");
+          const newsContent = document.getElementById("newsContent");
+          const contentHeight =
+            (toolbar ? toolbar.getBoundingClientRect().height : 0) +
+            (newsContent ? newsContent.getBoundingClientRect().height : 0) +
+            14 + // .news-area margin-top
+            32;  // body top + bottom padding
+          const height = Math.ceil(contentHeight);
+          if (height !== lastNotifiedHeight) {
+            lastNotifiedHeight = height;
+            window.parent.postMessage({ type: "newsFrameHeight", height }, "*");
+          }
+        });
+      }
+    }
+
+    function renderNewsResult(payload) {
+      const newsContent = document.getElementById("newsContent");
+      newsContent.innerHTML = "";
+
+      if (!payload || payload.msg !== "success") {
+        const errBox = document.createElement("div");
+        errBox.className = "news-error";
+        errBox.textContent = payload && payload.msg != null ? String(payload.msg) : "發生未知錯誤";
+        newsContent.appendChild(errBox);
+        notifyParentHeight();
+        return;
+      }
+
+      const items = Array.isArray(payload.data)
+        ? [...payload.data].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+        : [];
+      if (items.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "news-status";
+        empty.textContent = "無新聞資料";
+        newsContent.appendChild(empty);
+        notifyParentHeight();
+        return;
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+
+      const table = document.createElement("table");
+      table.className = "news-table";
+
+      const thead = document.createElement("thead");
+      thead.innerHTML = `
+        <tr>
+          <th style="text-align:center;">瀏覽</th>
+          <th>時間</th>
+          <th>來源</th>
+          <th>標題</th>
+        </tr>
+      `;
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      items.forEach((item) => {
+        const tr = document.createElement("tr");
+
+        const tdLink = document.createElement("td");
+        tdLink.className = "col-link";
+        if (item.link) {
+          const a = document.createElement("a");
+          a.className = "news-link";
+          a.href = item.link;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "瀏覽";
+          tdLink.appendChild(a);
+        } else {
+          tdLink.textContent = "-";
+        }
+
+        const tdTime = document.createElement("td");
+        tdTime.className = "col-time";
+        tdTime.textContent = extractTimeOnly(item.date);
+
+        const tdSource = document.createElement("td");
+        tdSource.className = "col-source";
+        tdSource.textContent = item.source || "-";
+
+        const tdTitle = document.createElement("td");
+        tdTitle.className = "col-title";
+        tdTitle.title = item.title || "";
+        tdTitle.textContent = item.title || "-";
+
+        tr.appendChild(tdLink);
+        tr.appendChild(tdTime);
+        tr.appendChild(tdSource);
+        tr.appendChild(tdTitle);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      newsContent.appendChild(wrap);
+      notifyParentHeight();
+    }
+
+    async function fetchNews(url) {
+      const method = String(stockNewsConfig?.METHOD || "GET").toUpperCase();
+      const newsContent = document.getElementById("newsContent");
+      newsContent.innerHTML = '<div class="news-status">新聞載入中…</div>';
+
+      try {
+        console.log(`[news] ${method} ${url}`);
+        const res = await fetch(url, { method });
+        if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+        const data = await res.json();
+        console.log("[news] response:", data);
+        renderNewsResult(data);
+      } catch (err) {
+        console.error("[news] fetch error:", err);
+        newsContent.innerHTML = "";
+        const errBox = document.createElement("div");
+        errBox.className = "news-error";
+        errBox.textContent = `載入失敗：${err.message}`;
+        newsContent.appendChild(errBox);
+        notifyParentHeight();
+      }
+    }
+
+    function render() {
+      const dateText = formatDateYMD(currentDate);
+      document.getElementById("dateDisplay").value = dateText;
+
+      if (stockNewsConfig) {
+        const url = buildNewsUrl(dateText);
+        fetchNews(url);
+      }
+    }
+
+    async function loadConfig() {
+      const newsContent = document.getElementById("newsContent");
+      try {
+        const res = await fetch(`config.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+        const cfg = await res.json();
+        stockNewsConfig = cfg.STOCK_NEWS || null;
+        if (!stockNewsConfig) {
+          newsContent.textContent = "config.json 中找不到 STOCK_NEWS 設定。";
+          return;
+        }
+        render();
+      } catch (err) {
+        newsContent.textContent = `無法讀取 config.json：${err.message}`;
+      }
+    }
+
+    document.getElementById("dateDisplay").addEventListener("change", (e) => {
+      const parsed = parseYMD(e.target.value);
+      if (parsed) {
+        currentDate = parsed;
+      }
+      render();
+    });
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      currentDate.setDate(currentDate.getDate() - 1);
+      render();
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      currentDate.setDate(currentDate.getDate() + 1);
+      render();
+    });
+
+    window.addEventListener("resize", notifyParentHeight);
+
+    render();
+    loadConfig();
+  </script>
+</body>
+</html>
