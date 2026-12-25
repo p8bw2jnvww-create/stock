@@ -29,6 +29,15 @@ def round_clean(val: float, digits: int = 3) -> int | float:
     return int(v) if v == int(v) else v
 
 
+def parse_optional_num(text: str | None) -> int | float | None:
+    if text is None or text.strip() in ("", "-"):
+        return None
+    try:
+        return clean_num(text.strip().replace(",", ""))
+    except ValueError:
+        return None
+
+
 def parse_price_change(text: str | None) -> int | float | None:
     if text is None or text.strip() in ("", "-"):
         return None
@@ -138,6 +147,8 @@ def convert_xlsx_to_data(xlsx_path: Path) -> tuple[dict, str]:
                 col_foreign = header_map.get("外資(張)", "J")
                 col_trust = header_map.get("投信(張)", "K")
                 col_change = header_map.get("漲跌", "L")
+                col_volume = header_map.get("成交量(張)", "M")
+                col_turnover = header_map.get("成交值(億)", "N")
 
                 code = str(vals.get(col_code, "")).strip()
                 name = str(vals.get(col_name, "")).strip()
@@ -158,6 +169,8 @@ def convert_xlsx_to_data(xlsx_path: Path) -> tuple[dict, str]:
                 trust_net = clean_num(vals[col_trust])
                 change_text = vals.get(col_change)
                 price_change = parse_price_change(change_text)
+                volume_lots = parse_optional_num(vals.get(col_volume))
+                turnover_billion = parse_optional_num(vals.get(col_turnover))
 
                 item = {
                     "rank": len(holdings) + 1,
@@ -176,6 +189,8 @@ def convert_xlsx_to_data(xlsx_path: Path) -> tuple[dict, str]:
                     "trust_net_lots": trust_net,
                     "price_change": price_change,
                     "price_change_text": change_text,
+                    "volume_lots": volume_lots,
+                    "turnover_billion": turnover_billion,
                 }
                 holdings.append(item)
 
@@ -195,6 +210,8 @@ def convert_xlsx_to_data(xlsx_path: Path) -> tuple[dict, str]:
                         "trust_net_lots": trust_net,
                         "price_change": price_change,
                         "price_change_text": change_text,
+                        "volume_lots": volume_lots,
+                        "turnover_billion": turnover_billion,
                         "note": note,
                     }
                 )
@@ -206,6 +223,8 @@ def convert_xlsx_to_data(xlsx_path: Path) -> tuple[dict, str]:
             total_mv = round_clean(sum(h["market_value"] for h in holdings), 2)
             total_profit = round_clean(sum(h["profit"] for h in holdings), 2)
             roi_pct = round_clean((total_profit / total_cost * 100) if total_cost else 0, 2)
+            vol_vals = [h["volume_lots"] for h in holdings if h["volume_lots"] is not None]
+            to_vals = [h["turnover_billion"] for h in holdings if h["turnover_billion"] is not None]
 
             daily_snapshots.append(
                 {
@@ -220,6 +239,8 @@ def convert_xlsx_to_data(xlsx_path: Path) -> tuple[dict, str]:
                         "loss_count": sum(1 for h in holdings if h["profit"] < 0),
                         "foreign_net_lots_sum": round_clean(sum(h["foreign_net_lots"] for h in holdings), 3),
                         "trust_net_lots_sum": round_clean(sum(h["trust_net_lots"] for h in holdings), 3),
+                        "volume_lots_sum": round_clean(sum(vol_vals), 3) if vol_vals else None,
+                        "turnover_billion_sum": round_clean(sum(to_vals), 3) if to_vals else None,
                     },
                     "holdings": holdings,
                 }
@@ -329,6 +350,8 @@ def convert_xlsx_to_data(xlsx_path: Path) -> tuple[dict, str]:
                 "foreign_net_lots": "外資買賣超（張）",
                 "trust_net_lots": "投信買賣超（張）",
                 "price_change": "Daily close price change; null on days where source has '-'",
+                "volume_lots": "成交量（張）；來源為 '-' 時為 null",
+                "turnover_billion": "成交值（億）；來源為 '-' 時為 null",
             },
         },
         "portfolio_summary": {

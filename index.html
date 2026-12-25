@@ -383,6 +383,9 @@
     @media (max-width: 700px) {
       .charts-grid { grid-template-columns: 1fr; }
     }
+    @media (min-width: 1121px) {
+      .chart-start-row { grid-column-start: 1; }
+    }
 
     .chart-card {
       background: var(--surface);
@@ -569,6 +572,22 @@
     th.sortable:hover {
       color: var(--text);
       background: #eef2f7;
+    }
+
+    th.sortable.sort-asc,
+    th.sortable.sort-desc {
+      color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    th.sortable.sort-asc::after {
+      content: " ▲";
+      font-size: 10px;
+    }
+
+    th.sortable.sort-desc::after {
+      content: " ▼";
+      font-size: 10px;
     }
 
     tbody tr.clickable {
@@ -787,6 +806,8 @@
                   <th class="sortable" data-sort="price_change">漲跌</th>
                   <th class="sortable" data-sort="profit">收益</th>
                   <th class="sortable" data-sort="return_pct">收益%</th>
+                  <th class="sortable" data-sort="volume_lots">成交量(張)</th>
+                  <th class="sortable" data-sort="turnover_billion">成交值(億)</th>
                   <th class="sortable" data-sort="foreign_net_lots">外資(張)</th>
                   <th class="sortable" data-sort="trust_net_lots">投信(張)</th>
                   <th>備註</th>
@@ -867,8 +888,8 @@
         <div class="kpi-grid" id="stockKpiGrid"></div>
 
         <div class="section-header">
-          <h2 class="section-title">個股 6 項指標趨勢線圖</h2>
-          <span style="font-size:12px; color:var(--text-light);">收盤／收益／收益百分比／外資(張)／投信(張)／漲跌</span>
+          <h2 class="section-title">個股 8 項指標趨勢圖</h2>
+          <span style="font-size:12px; color:var(--text-light);">收盤／收益／收益百分比／成交量(張)／成交值(億)／外資(張)／投信(張)／漲跌</span>
         </div>
 
         <div class="charts-grid" id="stockChartsGrid"></div>
@@ -911,6 +932,8 @@
                   <th>漲跌</th>
                   <th>收益</th>
                   <th>收益百分比</th>
+                  <th>成交量(張)</th>
+                  <th>成交值(億)</th>
                   <th>外資(張)</th>
                   <th>投信(張)</th>
                   <th>備註</th>
@@ -1209,6 +1232,16 @@
           const colForeign = headerMap["外資(張)"] || "J";
           const colTrust = headerMap["投信(張)"] || "K";
           const colChange = headerMap["漲跌"] || "L";
+          const colVolume = headerMap["成交量(張)"] || "M";
+          const colTurnover = headerMap["成交值(億)"] || "N";
+
+          const parseOptionalNum = (val) => {
+            if (val === undefined || val === null) return null;
+            const t = String(val).trim();
+            if (!t || t === "-") return null;
+            const n = Number(t.replace(/,/g, ""));
+            return Number.isFinite(n) ? roundClean(n, 6) : null;
+          };
 
           const code = String(vals[colCode] || "").trim();
           const name = String(vals[colName] || "").trim();
@@ -1230,6 +1263,8 @@
           const trustNet = cleanNum(vals[colTrust]);
           const changeText = vals[colChange] !== undefined ? String(vals[colChange]) : null;
           const priceChange = parsePriceChange(changeText);
+          const volumeLots = parseOptionalNum(vals[colVolume]);
+          const turnoverBillion = parseOptionalNum(vals[colTurnover]);
 
           holdings.push({
             rank: holdings.length + 1,
@@ -1248,6 +1283,8 @@
             trust_net_lots: trustNet,
             price_change: priceChange,
             price_change_text: changeText,
+            volume_lots: volumeLots,
+            turnover_billion: turnoverBillion,
           });
 
           if (!stocksMap[code]) {
@@ -1266,6 +1303,8 @@
             trust_net_lots: trustNet,
             price_change: priceChange,
             price_change_text: changeText,
+            volume_lots: volumeLots,
+            turnover_billion: turnoverBillion,
             note,
           });
         }
@@ -1276,6 +1315,8 @@
         const totalMv = roundClean(holdings.reduce((s, h) => s + h.market_value, 0), 2);
         const totalProfit = roundClean(holdings.reduce((s, h) => s + h.profit, 0), 2);
         const roiPct = roundClean(totalCost ? (totalProfit / totalCost) * 100 : 0, 2);
+        const volVals = holdings.map((h) => h.volume_lots).filter((v) => v !== null);
+        const toVals = holdings.map((h) => h.turnover_billion).filter((v) => v !== null);
 
         dailySnapshots.push({
           date: isoDate,
@@ -1289,6 +1330,8 @@
             loss_count: holdings.filter((h) => h.profit < 0).length,
             foreign_net_lots_sum: roundClean(holdings.reduce((s, h) => s + h.foreign_net_lots, 0), 3),
             trust_net_lots_sum: roundClean(holdings.reduce((s, h) => s + h.trust_net_lots, 0), 3),
+            volume_lots_sum: volVals.length ? roundClean(volVals.reduce((s, v) => s + v, 0), 3) : null,
+            turnover_billion_sum: toVals.length ? roundClean(toVals.reduce((s, v) => s + v, 0), 3) : null,
           },
           holdings,
         });
@@ -1647,7 +1690,8 @@
       const titleText = state.appVersion ? `阿劉劉的儀表板 ${state.appVersion}` : "阿劉劉的儀表板";
       $("appTitle").textContent = titleText;
       $("metaSource").textContent = `資料來源：${sourceName}`;
-      $("metaRange").textContent = `• ${dates[0]} ～ ${dates[dates.length - 1]}（共 ${dates.length} 個交易日、${stockCodes.length} 檔）`;
+      const ymLabel = data.metadata.period || (dates[0] ? dates[0].slice(0, 7) : "");
+      $("metaRange").textContent = `• ${ymLabel}（共 ${dates.length} 個交易日、${stockCodes.length} 檔）`;
 
       // Check if running on localhost; hide import & download features otherwise
       const isLocalhost = window.location.hostname === "localhost";
@@ -1714,6 +1758,167 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // SVG Bar Chart Builder (Volume / Turnover)
+    function renderBarChartCard(container, config) {
+      const {
+        title,
+        subtitle,
+        latestDisplay,
+        latestClass,
+        dates,
+        values,
+        colorValues, // optional array of deltas (>0 red, <0 green, 0/null gray)
+        valueFormatter,
+        yAxisFormatter,
+      } = config;
+
+      const card = document.createElement("div");
+      card.className = "chart-card";
+      card.innerHTML = `
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">${title}</div>
+            <div class="chart-subtitle">${subtitle}</div>
+          </div>
+          <div class="chart-latest num ${latestClass}">${latestDisplay}</div>
+        </div>
+        <div class="chart-wrap"></div>
+      `;
+      container.appendChild(card);
+
+      const wrap = card.querySelector(".chart-wrap");
+      const W = 420;
+      const H = 195;
+      const pad = { top: 14, right: 16, bottom: 26, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const validVals = values.filter((v) => v !== null && v !== undefined && !Number.isNaN(v));
+      const maxV = validVals.length ? Math.max(...validVals) * 1.12 || 1 : 1;
+      const minV = 0;
+
+      const slotW = dates.length ? plotW / dates.length : plotW;
+      const barW = Math.max(4, slotW * 0.62);
+      const xCenterAt = (i) => pad.left + slotW * (i + 0.5);
+      const yAt = (v) => pad.top + ((maxV - v) / (maxV - minV)) * plotH;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("class", "chart-svg");
+
+      // Grid lines (4 ticks)
+      const ticks = 4;
+      for (let t = 0; t <= ticks; t++) {
+        const val = minV + ((maxV - minV) * t) / ticks;
+        const y = yAt(val);
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", pad.left);
+        line.setAttribute("x2", W - pad.right);
+        line.setAttribute("y1", y);
+        line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#e2e8f0");
+        line.setAttribute("stroke-width", "1");
+        svg.appendChild(line);
+
+        const label = document.createElementNS(svgNS, "text");
+        label.setAttribute("x", pad.left - 6);
+        label.setAttribute("y", y + 3.5);
+        label.setAttribute("text-anchor", "end");
+        label.setAttribute("fill", "#64748b");
+        label.setAttribute("font-size", "10");
+        label.textContent = yAxisFormatter ? yAxisFormatter(val) : fmtAuto(val, 0);
+        svg.appendChild(label);
+      }
+
+      // X-axis date ticks (first, mid, last)
+      const xIdxSet = new Set([0, Math.floor((dates.length - 1) / 2), dates.length - 1]);
+      xIdxSet.forEach((idx) => {
+        if (!dates[idx]) return;
+        const tx = document.createElementNS(svgNS, "text");
+        tx.setAttribute("x", xCenterAt(idx));
+        tx.setAttribute("y", H - 6);
+        tx.setAttribute("text-anchor", "middle");
+        tx.setAttribute("fill", "#64748b");
+        tx.setAttribute("font-size", "10");
+        tx.textContent = dates[idx].slice(5);
+        svg.appendChild(tx);
+      });
+
+      const baseLineY = yAt(0);
+      const getBarColor = (idx) => {
+        const d = colorValues ? colorValues[idx] : null;
+        if (d === null || d === undefined || Number.isNaN(d) || d === 0) return "#94a3b8";
+        return d > 0 ? "#dc2626" : "#16a34a";
+      };
+
+      // Bars & hover targets
+      dates.forEach((date, i) => {
+        const v = values[i];
+        const hasVal = v !== null && v !== undefined && !Number.isNaN(v);
+        const color = getBarColor(i);
+        const cx = xCenterAt(i);
+
+        if (hasVal && v > 0) {
+          const y = yAt(v);
+          const rect = document.createElementNS(svgNS, "rect");
+          rect.setAttribute("x", cx - barW / 2);
+          rect.setAttribute("y", y);
+          rect.setAttribute("width", barW);
+          rect.setAttribute("height", Math.max(1, baseLineY - y));
+          rect.setAttribute("rx", "2");
+          rect.setAttribute("fill", color);
+          rect.setAttribute("fill-opacity", "0.86");
+          svg.appendChild(rect);
+        }
+
+        const hit = document.createElementNS(svgNS, "rect");
+        hit.setAttribute("x", pad.left + slotW * i);
+        hit.setAttribute("y", pad.top);
+        hit.setAttribute("width", slotW);
+        hit.setAttribute("height", plotH);
+        hit.setAttribute("fill", "transparent");
+        hit.style.cursor = "crosshair";
+
+        const showTt = (ev) => {
+          const tip = $("chartTooltip");
+          const valText = hasVal ? valueFormatter(v) : "無資料";
+          const colorText = color === "#dc2626" ? "#f87171" : color === "#16a34a" ? "#4ade80" : "#cbd5e1";
+          tip.innerHTML =
+            `<div class="tt-date" data-tt-close="1"><span>${date}</span><button type="button" class="tt-close" aria-label="關閉">×</button></div>` +
+            `<div style="font-size:13px;font-weight:700;color:${colorText};">${valText}</div>`;
+          const headerRow = tip.querySelector(".tt-date");
+          if (headerRow) {
+            headerRow.addEventListener("click", (e) => {
+              e.stopPropagation();
+              tip.style.display = "none";
+            });
+          }
+          tip.style.display = "block";
+          const tipRect = tip.getBoundingClientRect();
+          let left = ev.clientX + 14;
+          let top = ev.clientY - tipRect.height / 2;
+          if (left + tipRect.width > window.innerWidth - 10) {
+            left = ev.clientX - tipRect.width - 14;
+          }
+          if (top < 10) top = 10;
+          if (top + tipRect.height > window.innerHeight - 10) {
+            top = window.innerHeight - tipRect.height - 10;
+          }
+          tip.style.left = `${left}px`;
+          tip.style.top = `${top}px`;
+        };
+        hit.addEventListener("mouseenter", showTt);
+        hit.addEventListener("mousemove", showTt);
+        hit.addEventListener("mouseleave", () => {
+          $("chartTooltip").style.display = "none";
+        });
+        svg.appendChild(hit);
+      });
+
+      wrap.appendChild(svg);
+    }
+
     // SVG Line Chart Builder with Red (Up / Positive) and Green (Down / Negative)
     function renderLineChartCard(container, config) {
       const {
@@ -1728,10 +1933,11 @@
         valueFormatter,
         yAxisFormatter,
         subSeriesInfo, // optional extra lines in tooltip
+        className,
       } = config;
 
       const card = document.createElement("div");
-      card.className = "chart-card";
+      card.className = className ? `chart-card ${className}` : "chart-card";
       card.innerHTML = `
         <div class="chart-head">
           <div>
@@ -2176,12 +2382,51 @@
         yAxisFormatter: (v) => `${v.toFixed(0)}%`,
       });
 
+      // 3.5 Volume (lots) - Bar chart before Foreign net lots
+      const profitDeltas = daily_snapshots.map((d, i) =>
+        i === 0 ? null : d.summary.total_profit - daily_snapshots[i - 1].summary.total_profit
+      );
+      const volSeries = daily_snapshots.map((d) =>
+        d.summary.volume_lots_sum !== undefined ? d.summary.volume_lots_sum : null
+      );
+      const lastVol = volSeries[volSeries.length - 1];
+      const lastProfitDelta = profitDeltas[profitDeltas.length - 1];
+      renderBarChartCard(chartsGrid, {
+        title: "成交量(張)（20 檔合計）",
+        subtitle: "每日成交量加總（依總收益日變動上色）",
+        latestDisplay: lastVol === null ? "-" : `${fmtAuto(lastVol, 0)} 張`,
+        latestClass: clsBySign(lastProfitDelta),
+        dates,
+        values: volSeries,
+        colorValues: profitDeltas,
+        valueFormatter: (v) => `${fmtAuto(v, 0)} 張`,
+        yAxisFormatter: (v) => (v >= 10000 ? `${(v / 10000).toFixed(1)}萬` : v >= 1000 ? `${(v / 1000).toFixed(0)}k` : fmtAuto(v, 0)),
+      });
+
+      // 3.6 Turnover (billion) - Bar chart before Foreign net lots
+      const toSeries = daily_snapshots.map((d) =>
+        d.summary.turnover_billion_sum !== undefined ? d.summary.turnover_billion_sum : null
+      );
+      const lastTo = toSeries[toSeries.length - 1];
+      renderBarChartCard(chartsGrid, {
+        title: "成交值(億)（20 檔合計）",
+        subtitle: "每日成交值加總（依總收益日變動上色）",
+        latestDisplay: lastTo === null ? "-" : `${fmtAuto(lastTo, 2)} 億`,
+        latestClass: clsBySign(lastProfitDelta),
+        dates,
+        values: toSeries,
+        colorValues: profitDeltas,
+        valueFormatter: (v) => `${fmtAuto(v, 2)} 億`,
+        yAxisFormatter: (v) => `${fmtAuto(v, 0)}`,
+      });
+
       // 4. Foreign net lots
       const foreignSeries = daily_snapshots.map((d) => d.summary.foreign_net_lots_sum);
       const lastForeign = foreignSeries[foreignSeries.length - 1];
       renderLineChartCard(chartsGrid, {
         title: "外資(張)（20 檔合計）",
         subtitle: "每日外資淨買賣超加總（買超紅／賣超綠）",
+        className: "chart-start-row",
         latestDisplay: `${fmtSigned(lastForeign, 1)} 張`,
         latestClass: clsBySign(lastForeign),
         dates,
@@ -2254,6 +2499,12 @@
         return state.sortDir === "asc" ? cmp : -cmp;
       });
 
+      $("holdingsTable").querySelectorAll("th.sortable").forEach((th) => {
+        const isActive = th.dataset.sort === state.sortKey;
+        th.classList.toggle("sort-asc", isActive && state.sortDir === "asc");
+        th.classList.toggle("sort-desc", isActive && state.sortDir === "desc");
+      });
+
       // Update filter button counts
       const profitCount = snap.holdings.filter((h) => h.profit > 0).length;
       const lossCount = snap.holdings.filter((h) => h.profit < 0).length;
@@ -2279,6 +2530,8 @@
                   <td class="num">${formatChangeBadge(h.price_change, h.price_change_text)}</td>
                   <td class="num ${clsBySign(h.profit)}"><strong>${fmtSigned(h.profit, 1)}</strong></td>
                   <td class="num ${clsBySign(h.return_pct)}"><strong>${fmtSigned(h.return_pct, 2, "%")}</strong></td>
+                  <td class="num">${h.volume_lots === null || h.volume_lots === undefined ? "-" : fmtAuto(h.volume_lots, 0)}</td>
+                  <td class="num">${h.turnover_billion === null || h.turnover_billion === undefined ? "-" : fmtAuto(h.turnover_billion, 2)}</td>
                   <td class="num ${clsBySign(h.foreign_net_lots)}">${fmtSigned(h.foreign_net_lots, 2)}</td>
                   <td class="num ${clsBySign(h.trust_net_lots)}">${fmtSigned(h.trust_net_lots, 2)}</td>
                   <td>${h.note ? `<span class="badge info">${h.note}</span>` : `<span style="color:var(--text-light)">-</span>`}</td>
@@ -2286,7 +2539,7 @@
               `;
             })
             .join("")
-        : `<tr><td colspan="13" style="text-align:center; padding:24px; color:var(--text-light);">沒有符合條件的持股</td></tr>`;
+        : `<tr><td colspan="15" style="text-align:center; padding:24px; color:var(--text-light);">沒有符合條件的持股</td></tr>`;
 
       $("holdingsTbody").querySelectorAll("tr.clickable").forEach((tr) => {
         tr.addEventListener("click", () => setView("stock", tr.dataset.code));
@@ -2455,11 +2708,43 @@
         yAxisFormatter: (v) => `${v.toFixed(0)}%`,
       });
 
+      // 3.5 Volume (lots) - Bar chart before Foreign net lots
+      const stockChanges = hist.map((h) => h.price_change);
+      const stockVolumes = hist.map((h) => (h.volume_lots !== undefined ? h.volume_lots : null));
+      const latestVol = latestHist.volume_lots !== undefined ? latestHist.volume_lots : null;
+      renderBarChartCard(grid, {
+        title: "成交量(張)",
+        subtitle: "每日成交量（依當日漲跌上色）",
+        latestDisplay: latestVol === null ? "-" : `${fmtAuto(latestVol, 0)} 張`,
+        latestClass: clsBySign(latestHist.price_change),
+        dates,
+        values: stockVolumes,
+        colorValues: stockChanges,
+        valueFormatter: (v) => `${fmtAuto(v, 0)} 張`,
+        yAxisFormatter: (v) => (v >= 10000 ? `${(v / 10000).toFixed(1)}萬` : v >= 1000 ? `${(v / 1000).toFixed(0)}k` : fmtAuto(v, 0)),
+      });
+
+      // 3.6 Turnover (billion) - Bar chart before Foreign net lots
+      const stockTurnovers = hist.map((h) => (h.turnover_billion !== undefined ? h.turnover_billion : null));
+      const latestTo = latestHist.turnover_billion !== undefined ? latestHist.turnover_billion : null;
+      renderBarChartCard(grid, {
+        title: "成交值(億)",
+        subtitle: "每日成交值（依當日漲跌上色）",
+        latestDisplay: latestTo === null ? "-" : `${fmtAuto(latestTo, 2)} 億`,
+        latestClass: clsBySign(latestHist.price_change),
+        dates,
+        values: stockTurnovers,
+        colorValues: stockChanges,
+        valueFormatter: (v) => `${fmtAuto(v, 2)} 億`,
+        yAxisFormatter: (v) => `${fmtAuto(v, 0)}`,
+      });
+
       // 4. Foreign Net Lots
       const foreigns = hist.map((h) => h.foreign_net_lots);
       renderLineChartCard(grid, {
         title: "外資(張)",
         subtitle: "外資每日買賣超（買超紅／賣超綠）",
+        className: "chart-start-row",
         latestDisplay: `${fmtSigned(latestHist.foreign_net_lots, 2)} 張`,
         latestClass: clsBySign(latestHist.foreign_net_lots),
         dates,
@@ -2535,6 +2820,8 @@
             <td class="num">${formatChangeBadge(h.price_change, h.price_change_text)}</td>
             <td class="num ${clsBySign(h.profit)}"><strong>${fmtSigned(h.profit, 1)}</strong></td>
             <td class="num ${clsBySign(h.return_pct)}"><strong>${fmtSigned(h.return_pct, 2, "%")}</strong></td>
+            <td class="num">${h.volume_lots === null || h.volume_lots === undefined ? "-" : fmtAuto(h.volume_lots, 0)}</td>
+            <td class="num">${h.turnover_billion === null || h.turnover_billion === undefined ? "-" : fmtAuto(h.turnover_billion, 2)}</td>
             <td class="num ${clsBySign(h.foreign_net_lots)}">${fmtSigned(h.foreign_net_lots, 2)}</td>
             <td class="num ${clsBySign(h.trust_net_lots)}">${fmtSigned(h.trust_net_lots, 2)}</td>
             <td>${h.note ? `<span class="badge info">${h.note}</span>` : `<span style="color:var(--text-light)">-</span>`}</td>
