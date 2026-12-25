@@ -2338,13 +2338,13 @@
         });
       }
 
-      const lastCloseVal = closeSeries[closeSeries.length - 1];
-      const prevCloseVal = closeSeries[closeSeries.length - 2];
+      const selCloseVal = closeSeries[snapIdx];
+      const prevCloseVal = snapIdx > 0 ? closeSeries[snapIdx - 1] : null;
       renderLineChartCard(chartsGrid, {
         title: closeTitle,
         subtitle: closeSub,
-        latestDisplay: closeFmt(lastCloseVal),
-        latestClass: clsBySign(lastCloseVal - prevCloseVal),
+        latestDisplay: closeFmt(selCloseVal),
+        latestClass: prevCloseVal !== null ? clsBySign(selCloseVal - prevCloseVal) : "flat",
         dates,
         values: closeSeries,
         colorMode: "delta",
@@ -2354,12 +2354,12 @@
 
       // 2. Profit
       const profitSeries = daily_snapshots.map((d) => d.summary.total_profit);
-      const lastProfit = profitSeries[profitSeries.length - 1];
+      const selProfit = profitSeries[snapIdx];
       renderLineChartCard(chartsGrid, {
         title: "收益（組合總損益）",
         subtitle: "正收益紅色／負虧損綠色",
-        latestDisplay: `${fmtSigned(lastProfit, 1)} 元`,
-        latestClass: clsBySign(lastProfit),
+        latestDisplay: `${fmtSigned(selProfit, 1)} 元`,
+        latestClass: clsBySign(selProfit),
         dates,
         values: profitSeries,
         colorMode: "zero",
@@ -2369,12 +2369,12 @@
 
       // 3. ROI %
       const roiSeries = daily_snapshots.map((d) => d.summary.roi_pct);
-      const lastRoi = roiSeries[roiSeries.length - 1];
+      const selRoi = roiSeries[snapIdx];
       renderLineChartCard(chartsGrid, {
         title: "收益百分比（總投報率 %）",
         subtitle: "總收益 ÷ 總成本 × 100%",
-        latestDisplay: fmtSigned(lastRoi, 2, "%"),
-        latestClass: clsBySign(lastRoi),
+        latestDisplay: fmtSigned(selRoi, 2, "%"),
+        latestClass: clsBySign(selRoi),
         dates,
         values: roiSeries,
         colorMode: "zero",
@@ -2389,13 +2389,13 @@
       const volSeries = daily_snapshots.map((d) =>
         d.summary.volume_lots_sum !== undefined ? d.summary.volume_lots_sum : null
       );
-      const lastVol = volSeries[volSeries.length - 1];
-      const lastProfitDelta = profitDeltas[profitDeltas.length - 1];
+      const selVol = volSeries[snapIdx];
+      const selProfitDelta = profitDeltas[snapIdx];
       renderBarChartCard(chartsGrid, {
         title: "成交量(張)（20 檔合計）",
         subtitle: "每日成交量加總（依總收益日變動上色）",
-        latestDisplay: lastVol === null ? "-" : `${fmtAuto(lastVol, 0)} 張`,
-        latestClass: clsBySign(lastProfitDelta),
+        latestDisplay: selVol === null ? "-" : `${fmtAuto(selVol, 0)} 張`,
+        latestClass: selProfitDelta !== null ? clsBySign(selProfitDelta) : "flat",
         dates,
         values: volSeries,
         colorValues: profitDeltas,
@@ -2407,12 +2407,12 @@
       const toSeries = daily_snapshots.map((d) =>
         d.summary.turnover_billion_sum !== undefined ? d.summary.turnover_billion_sum : null
       );
-      const lastTo = toSeries[toSeries.length - 1];
+      const selTo = toSeries[snapIdx];
       renderBarChartCard(chartsGrid, {
         title: "成交值(億)（20 檔合計）",
         subtitle: "每日成交值加總（依總收益日變動上色）",
-        latestDisplay: lastTo === null ? "-" : `${fmtAuto(lastTo, 2)} 億`,
-        latestClass: clsBySign(lastProfitDelta),
+        latestDisplay: selTo === null ? "-" : `${fmtAuto(selTo, 2)} 億`,
+        latestClass: selProfitDelta !== null ? clsBySign(selProfitDelta) : "flat",
         dates,
         values: toSeries,
         colorValues: profitDeltas,
@@ -2422,13 +2422,13 @@
 
       // 4. Foreign net lots
       const foreignSeries = daily_snapshots.map((d) => d.summary.foreign_net_lots_sum);
-      const lastForeign = foreignSeries[foreignSeries.length - 1];
+      const selForeign = foreignSeries[snapIdx];
       renderLineChartCard(chartsGrid, {
         title: "外資(張)（20 檔合計）",
         subtitle: "每日外資淨買賣超加總（買超紅／賣超綠）",
         className: "chart-start-row",
-        latestDisplay: `${fmtSigned(lastForeign, 1)} 張`,
-        latestClass: clsBySign(lastForeign),
+        latestDisplay: `${fmtSigned(selForeign, 1)} 張`,
+        latestClass: clsBySign(selForeign),
         dates,
         values: foreignSeries,
         colorMode: "zero",
@@ -2438,12 +2438,12 @@
 
       // 5. Trust net lots
       const trustSeries = daily_snapshots.map((d) => d.summary.trust_net_lots_sum);
-      const lastTrust = trustSeries[trustSeries.length - 1];
+      const selTrust = trustSeries[snapIdx];
       renderLineChartCard(chartsGrid, {
         title: "投信(張)（20 檔合計）",
         subtitle: "每日投信淨買賣超加總（買超紅／賣超綠）",
-        latestDisplay: `${fmtSigned(lastTrust, 1)} 張`,
-        latestClass: clsBySign(lastTrust),
+        latestDisplay: `${fmtSigned(selTrust, 1)} 張`,
+        latestClass: clsBySign(selTrust),
         dates,
         values: trustSeries,
         colorMode: "zero",
