@@ -1887,10 +1887,20 @@
           if (force) dismissedIdx = null;
           const tip = $("chartTooltip");
           const valText = hasVal ? valueFormatter(v) : "無資料";
-          const colorText = color === "#dc2626" ? "#f87171" : color === "#16a34a" ? "#4ade80" : "#cbd5e1";
+          const unit = hasVal ? valText.trim().split(/\s+/).slice(1).join(" ") : "";
+          const unitSuffix = unit ? ` ${unit}` : "";
+          const prevVal = i > 0 ? values[i - 1] : null;
+          const hasPrev = prevVal !== null && prevVal !== undefined && !Number.isNaN(prevVal);
+          let deltaHtml = "";
+          if (hasVal && hasPrev) {
+            const diff = v - prevVal;
+            const dCls = diff > 0 ? "#f87171" : diff < 0 ? "#4ade80" : "#cbd5e1";
+            deltaHtml = `<div style="color:${dCls}; font-size:11px;">較前日：<span class="num">${fmtSigned(diff, 2)}${unitSuffix}</span></div>`;
+          }
           tip.innerHTML =
             `<div class="tt-date" data-tt-close="1"><span>${date}</span><button type="button" class="tt-close" aria-label="關閉">×</button></div>` +
-            `<div style="font-size:13px;font-weight:700;color:${colorText};">${valText}</div>`;
+            `<div><strong>本日：</strong><span class="num">${valText}</span></div>` +
+            deltaHtml;
           const headerRow = tip.querySelector(".tt-date");
           if (headerRow) {
             headerRow.addEventListener("click", (e) => {
@@ -2172,13 +2182,16 @@
           guide.style.display = "block";
           dots.forEach((dt) => dt.circle.setAttribute("r", dt.i === i ? "5.5" : "3.6"));
 
+          const valText = val === null ? "無紀錄 (-)" : valueFormatter(val, i);
+          const unit = val !== null ? String(valText).trim().split(/\s+/).slice(1).join(" ") : "";
+          const unitSuffix = unit ? ` ${unit}` : "";
           const tip = $("chartTooltip");
           const prevVal = i > 0 ? values[i - 1] : null;
           let deltaHtml = "";
           if (val !== null && prevVal !== null && colorMode !== "explicit_delta") {
             const diff = val - prevVal;
             const dCls = diff > 0 ? "#f87171" : diff < 0 ? "#4ade80" : "#cbd5e1";
-            deltaHtml = `<div style="color:${dCls}; font-size:11px;">較前日：${fmtSigned(diff, 2)}</div>`;
+            deltaHtml = `<div style="color:${dCls}; font-size:11px;">較前日：<span class="num">${fmtSigned(diff, 2)}${unitSuffix}</span></div>`;
           }
           const extra = subSeriesInfo ? subSeriesInfo(i) : "";
           const hideTip = () => {
@@ -2192,7 +2205,7 @@
               <span>${d}</span>
               <button type="button" class="tt-close" aria-label="關閉">×</button>
             </div>
-            <div><strong>${title}：</strong><span class="num">${val === null ? "無紀錄 (-)" : valueFormatter(val, i)}</span></div>
+            <div><strong>本日：</strong><span class="num">${valText}</span></div>
             ${deltaHtml}
             ${extra}
           `;
