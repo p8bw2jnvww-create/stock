@@ -2251,6 +2251,12 @@
     function makeSparkline(values) {
       const w = 96;
       const h = 26;
+      if (!values || values.length === 0) {
+        return `<span style="color:var(--text-light)">-</span>`;
+      }
+      if (values.length === 1) {
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;"><circle cx="${(w / 2).toFixed(1)}" cy="${(h / 2).toFixed(1)}" r="2.4" fill="${FLAT_COLOR}" /></svg>`;
+      }
       const min = Math.min(...values);
       const max = Math.max(...values);
       const span = max - min || 1;
