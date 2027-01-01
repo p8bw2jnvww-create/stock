@@ -184,6 +184,35 @@
       flex-wrap: wrap;
     }
 
+    .monthly-report-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #3d4f5c;
+      background: #eef2f5;
+      border: 1px solid #9DB0BE;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .monthly-report-btn:hover {
+      background: #9DB0BE;
+      border-color: #879eae;
+      color: #ffffff;
+    }
+
+    .monthly-report-btn:active {
+      background: #879eae;
+      border-color: #748c9c;
+      color: #ffffff;
+    }
+
     .controls {
       display: flex;
       align-items: center;
@@ -692,6 +721,7 @@
           <div class="brand-sub">
             <span id="metaSource">資料來源：載入中…</span>
             <span id="metaRange"></span>
+            <a href="#" target="_blank" rel="noopener" class="monthly-report-btn hidden" id="monthlyReportBtn" title="開啟當月月報 PDF">月報</a>
           </div>
         </div>
       </div>
@@ -1673,6 +1703,31 @@
       });
     }
 
+    async function updateMonthlyReportButton(yyyymm) {
+      const btn = $("monthlyReportBtn");
+      if (!btn) return;
+      const seq = (state.monthlyReportCheckSeq = (state.monthlyReportCheckSeq || 0) + 1);
+      btn.classList.add("hidden");
+      btn.removeAttribute("href");
+      if (!yyyymm || !/^\d{6}$/.test(yyyymm)) return;
+      const fileName = `月報_${yyyymm}.pdf`;
+      const url = encodeURI(fileName);
+      try {
+        let res = await fetch(url, { method: "HEAD", cache: "no-cache" });
+        if (res.status === 405) {
+          res = await fetch(url, { method: "GET", cache: "no-cache" });
+        }
+        if (seq !== state.monthlyReportCheckSeq) return;
+        if (res.ok) {
+          btn.href = url;
+          btn.title = `開啟 ${fileName}`;
+          btn.classList.remove("hidden");
+        }
+      } catch (_) {
+        // Ignore network/file:// errors and keep button hidden
+      }
+    }
+
     function initDashboard(data, sourceName, outputFileName = null) {
       state.data = data;
       const dates = data.metadata.trading_dates;
@@ -1692,6 +1747,7 @@
       $("metaSource").textContent = `資料來源：${sourceName}`;
       const ymLabel = data.metadata.period || (dates[0] ? dates[0].slice(0, 7) : "");
       $("metaRange").textContent = `• ${ymLabel}（共 ${dates.length} 個交易日、${stockCodes.length} 檔）`;
+      updateMonthlyReportButton(yyyymm);
 
       // Check if running on localhost; hide import & download features otherwise
       const isLocalhost = window.location.hostname === "localhost";
